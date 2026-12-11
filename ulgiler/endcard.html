@@ -1,0 +1,56 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Inter,sans-serif;color:#3d3426;
+ background:radial-gradient(900px 800px at 50% 45%,#fffaf0,rgba(255,250,240,0) 70%),radial-gradient(700px 600px at 8% 8%,rgba(214,222,196,.5),transparent 70%),radial-gradient(800px 700px at 95% 95%,rgba(232,214,180,.55),transparent 70%),linear-gradient(#f8f2e6,#f1e7d4)}
+.frame{position:absolute;inset:44px;border:3px solid #c3a05e;border-radius:40px}
+.frame::after{content:"";position:absolute;inset:12px;border:1.5px solid rgba(195,160,94,.5);border-radius:32px}
+.el{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
+#logo{top:300px}.logo{font:600 130px/0.9 "Cormorant Garamond",serif;color:#4b3f2a}
+.sub{font:600 30px Inter;letter-spacing:.42em;color:#a8823f;margin:12px 0 0 .42em}
+.sprig{width:240px;height:40px;margin-top:14px}
+#h1{top:600px;font:italic 600 98px/1.02 "Cormorant Garamond",serif;color:#5f6f3f}
+#card{top:850px;left:150px;right:150px;background:rgba(255,252,245,.95);border:4px solid #5f6f3f;border-radius:40px;padding:40px 30px 44px;box-shadow:0 22px 50px rgba(95,111,63,.18)}
+.cn{font:600 66px/1 "Cormorant Garamond",serif}
+.cp{font:600 150px/1 "Cormorant Garamond",serif;color:#8f6c2c;margin-top:16px;font-feature-settings:"lnum" 1}
+.cp small{font-size:100px}
+#other{top:1250px;font:500 36px Inter;color:#574d3d}
+#other b{font-weight:700;color:#3d3426}
+#cta{top:1350px;left:50%;right:auto;transform-origin:50% 50%;background:#5f6f3f;color:#fff;font:700 40px Inter;padding:26px 52px;border-radius:99px;white-space:nowrap;box-shadow:0 14px 30px rgba(95,111,63,.3)}
+#handle{top:1490px;font:600 38px Inter;color:#8f6c2c;letter-spacing:.03em}
+.spk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px}
+</style></head><body>
+<div class="frame"></div>
+<div class="el" id="logo"><div class="logo">Nazik</div><div class="sub">SHAQYRU</div>
+<svg class="sprig" viewBox="0 0 200 34"><g fill="#5f6f3f"><path d="M100 17 C70 15 40 18 8 17" stroke="#5f6f3f" stroke-width="2" fill="none"/><path d="M100 17 C130 15 160 18 192 17" stroke="#5f6f3f" stroke-width="2" fill="none"/>
+<ellipse cx="70" cy="10" rx="5" ry="10" transform="rotate(60 70 10)"/><ellipse cx="46" cy="10" rx="5" ry="10" transform="rotate(60 46 10)"/><ellipse cx="58" cy="24" rx="5" ry="10" transform="rotate(-60 58 24)"/>
+<ellipse cx="130" cy="10" rx="5" ry="10" transform="rotate(-60 130 10)"/><ellipse cx="154" cy="10" rx="5" ry="10" transform="rotate(-60 154 10)"/><ellipse cx="142" cy="24" rx="5" ry="10" transform="rotate(60 142 24)"/></g><circle cx="100" cy="17" r="5" fill="#c3a05e"/></svg></div>
+<div class="el" id="h1">Осындай шақыру<br>қалайсыз ба?</div>
+<div class="el" id="card"><div class="cn">Видео шақырту</div><div class="cp">2 000 <small>₸</small></div></div>
+<div class="el" id="other">Фото — <b>1 000 ₸</b> &nbsp;·&nbsp; Сайт — <b>3 500 ₸</b></div>
+<div class="el" id="cta">Тапсырыс: Direct · WhatsApp</div>
+<div class="el" id="handle">@nazik.shakyru</div>
+<div id="spk"></div>
+<script>
+const star = '<svg viewBox="-10 -10 20 20"><path d="M0-10 C1-3 3-1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3-1 -1-3 0-10Z" fill="#c9a352"/></svg>';
+const SP = [[190,880,1.25,0],[905,905,.9,.5],[870,1180,1.1,1.1],[205,1170,.8,1.6],[960,640,.7,.8],[120,560,.6,1.3],[930,1430,.65,.3],[150,1440,.75,1.9]];
+document.getElementById('spk').innerHTML = SP.map(() => `<div class="spk">${star}</div>`).join('');
+const spk = [...document.querySelectorAll('.spk')];
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+function show(id, t, t0, d = .7, dy = 40, s0 = 1) {
+  const e = document.getElementById(id), k = ease((t - t0) / d);
+  e.style.opacity = k;
+  const base = id === 'cta' ? 'translateX(-50%) ' : '';
+  e.style.transform = `${base}translateY(${(1 - k) * dy}px) scale(${s0 + (1 - s0) * k})`;
+  return k;
+}
+window.setT = t => {
+  show('logo', t, .35); show('h1', t, .65); show('card', t, 1.0, .8, 30, .92);
+  show('other', t, 1.4); const k = show('cta', t, 1.7, .7, 30, .9); show('handle', t, 2.0);
+  if (k >= 1) { const p = 1 + .035 * Math.sin((t - 2.4) * Math.PI * 1.6) ** 2; document.getElementById('cta').style.transform = `translateX(-50%) scale(${p})`; }
+  spk.forEach((e, i) => { const [x, y, s, ph] = SP[i]; const a = Math.max(0, Math.sin((t - 1.1 - ph * .6) * 2.4)) * (t > 1.1 ? 1 : 0);
+    e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.opacity = a; e.style.transform = `scale(${s * (.5 + .5 * a)}) rotate(${t * 40 + i * 20}deg)`; });
+};
+setT(0);
+</script></body></html>
