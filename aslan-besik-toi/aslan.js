@@ -5,10 +5,10 @@
 //  Мәтінді өзгерту үшін тек CFG бөлімін түзетіңіз.
 // =====================================================================
 const CFG = {
-  name: 'Аслан',
+  name: 'АСЛАН',
   s1: { sub: 'БЕСІК ТОЙ' },
   s2: { head: 'Құрметті қонақтар!', list: ['АҒАЙЫН-ТУЫС,', 'БАУЫРЛАР,', 'ҚҰДА-ЖЕКЖАТ,', 'НАҒАШЫ-ЖИЕН,', 'БӨЛЕЛЕР,', 'ҚҰРБЫ-ҚҰРДАС,', 'ДОС-ЖАРАН,', 'ҰЖЫМДАСТАР,'] },
-  s3: { pre: ['СІЗДЕРДІ', 'ҰЛЫМЫЗ'], name: 'Асланның', post: ['БЕСІК ТОЙЫНА АРНАЛҒАН', 'САЛТАНАТТЫ АҚ', 'ДАСТАРХАНЫМЫЗДЫҢ', 'ҚАДІРЛІ ҚОНАҒЫ БОЛУҒА', 'ШАҚЫРАМЫЗ!'] },
+  s3: { pre: ['СІЗДЕРДІ', 'ҰЛЫМЫЗ'], name: 'АСЛАННЫҢ', post: ['БЕСІК ТОЙЫНА АРНАЛҒАН', 'САЛТАНАТТЫ АҚ', 'ДАСТАРХАНЫМЫЗДЫҢ', 'ҚАДІРЛІ ҚОНАҒЫ БОЛУҒА', 'ШАҚЫРАМЫЗ!'] },
   s4: { head: 'Той салтанаты:', lines: ['24 ҚАҢТАР 2027 ЖЫЛЫ', 'САҒАТ 14:00-ДЕ'] },
   s5: { head: 'Мекен-жайымыз:', lines: ['«АЛТЫН ЖҰЛДЫЗ»', 'ТОЙХАНАСЫ'] },
   s6: { head: 'Той иелері:', lines: ['ПАПА-МАМАСЫ:', 'ҚАНАТ – ГАУҺАР'] },
@@ -404,7 +404,7 @@ function buildScenes() {
   const script = (str, size, y, cps = 11, maxW = 900) => T(str, 'GVK', size, y, cps, { maxW });
 
   // 1 — name
-  let lines = [script(CFG.name, 220, 1222, 5), caps(CFG.s1.sub, 78, 1432, 10)];
+  let lines = [T(CFG.name, 'CSC', 176, 1225, 5, { spacing: 14, maxW: 820 }), caps(CFG.s1.sub, 78, 1432, 10)];
   schedule(lines, SC[0][0] + 1.0, .1);
   SCENES.push({ range: SC[0], decos: [flags, hotTop, base.L, base.romR, base.blocks, base.R, base.gift, base.rainB], lines });
   // 2 — guests
@@ -414,7 +414,7 @@ function buildScenes() {
   schedule(s2list, e + .5, .02);
   SCENES.push({ range: SC[1], decos: [flags, deco('rainbow', 200, 238, { s: 1 }), base.L, deco('romper', 955, 860, { rot: -.12 }), base.blocks, base.R, base.gift], lines: lines.concat(s2list), divider: { y: 812, t0: e + .05 } });
   // 3 — invitation text
-  lines = [caps(CFG.s3.pre[0], 54, 1066, 22), caps(CFG.s3.pre[1], 54, 1140, 22), script(CFG.s3.name, 150, 1250, 9),
+  lines = [caps(CFG.s3.pre[0], 54, 1066, 22), caps(CFG.s3.pre[1], 54, 1140, 22), T(CFG.s3.name, 'CSC', 98, 1252, 9, { spacing: 6, maxW: 720 }),
     ...CFG.s3.post.map((s, i) => caps(s, 54, 1378 + i * 78, 26, 700))];
   schedule(lines, SC[2][0] + .9, .08);
   SCENES.push({ range: SC[2], decos: [flags, hotTop, deco('balL', -70, 760), deco('romper', -40, 1600, { rot: .1 }), deco('balR', 850, 1345), base.gift], lines });
