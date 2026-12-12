@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Амира · Қыз ұзату · видео-шақыру</title>
+<style>
+@font-face{font-family:"Forum";src:url(fonts/Forum-Regular.ttf) format("truetype")}
+@font-face{font-family:"GV Kazakh";src:url(fonts/GreatVibesKZ.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:400;src:url(fonts/Montserrat-400.ttf) format("truetype")}
+@font-face{font-family:"Montserrat";font-weight:500;src:url(fonts/Montserrat-500.ttf) format("truetype")}
+@font-face{font-family:"LSerif";font-weight:400;src:url(fonts/LiberationSerif-Regular.ttf) format("truetype")}
+@font-face{font-family:"LSerif";font-weight:700;src:url(fonts/LiberationSerif-Bold.ttf) format("truetype")}
+:root{--ink:#3d3332;--script:#3f302f;--line:#4d4240;--soft:#6f6462;--orn:#a7847f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#bbb}
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:hidden}
+#backdrop{position:absolute;left:0;top:0;width:720px;height:1280px}
+
+/* ---------- phone (red aluminium) ---------- */
+.phone{position:absolute;left:140px;top:186px;width:440px;height:908px;border-radius:70px;
+  box-shadow:0 30px 50px -22px rgba(30,30,30,.45),0 8px 20px rgba(30,30,30,.15)}
+/* red aluminium frame: a ring, so that the screen can be see-through while the phone fades in */
+.phone .body{position:absolute;left:0;top:0;width:440px;height:908px;border-radius:70px;padding:14px;
+  background:linear-gradient(90deg,#b98e8d 0,#5a2b2a .3%,#9c2630 .8%,#e0717a 1.2%,#a8474c 1.7%,#8a2a2f 2.5%,#7d2a2d 50%,#8a2a2f 97.5%,#a8474c 98.3%,#e0717a 98.8%,#9c2630 99.2%,#5a2b2a 99.7%,#b98e8d 100%);
+  box-shadow:inset 0 0 0 1px rgba(60,20,20,.6);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.phone .body:before{content:"";position:absolute;inset:0;border-radius:70px;
+  background:linear-gradient(180deg,rgba(255,170,170,.35) 0,rgba(0,0,0,0) .9%,rgba(0,0,0,0) 99.1%,rgba(255,170,170,.25) 100%)}
+.phone .btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#5e1d22,#b2424a 50%,#6e2026)}
+.phone .bezel{position:absolute;left:7px;top:7px;width:426px;height:894px;border-radius:63px;border:8px solid #2f2c30}
+.phone .screen{position:absolute;left:14px;top:14px;width:412px;height:880px;border-radius:56px;overflow:hidden;background:transparent}
+.screen .under{position:absolute;inset:0;background:#000}
+.screen .pagewrap{position:absolute;left:0;top:0;width:412px;height:880px}
+.bar{position:absolute;left:0;width:412px;background:#000;color:#fff;font-family:Montserrat,sans-serif;z-index:5}
+.topbar{top:0;height:102px}
+.botbar{top:794px;height:86px}
+.island{position:absolute;left:116px;top:7px;width:175px;height:37px;border-radius:19px;background:#000;z-index:7}
+.island .act{position:absolute;left:32px;top:6px;width:116px;height:25px;border-radius:13px;background:#2a2a2d}
+.island .act:after{content:"";position:absolute;right:13px;top:8px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a6a8a,#1a2234 60%,#0a0d14)}
+.island .rec{position:absolute;left:11px;top:12px;width:12px;height:12px;border-radius:50%;background:#e8392c}
+.sb-time{position:absolute;left:28px;top:16px;width:70px;text-align:center;font-size:15.5px;font-weight:500;letter-spacing:.2px}
+.sb-r{position:absolute;right:30px;top:19px;height:13px;display:flex;align-items:center;gap:6px}
+.sig{display:flex;align-items:flex-end;gap:1.6px;height:11px}
+.sig i{display:block;width:3px;background:#fff;border-radius:1px}
+.g5{font-size:12.5px;font-weight:500}
+.bat{position:relative;width:24px;height:12px;border:1.3px solid rgba(255,255,255,.55);border-radius:4px}
+.bat:before{content:"";position:absolute;left:1.5px;top:1.5px;width:15px;height:6.4px;border-radius:1.5px;background:#fff}
+.bat:after{content:"";position:absolute;right:-4px;top:3.3px;width:2px;height:4px;border-radius:0 1px 1px 0;background:rgba(255,255,255,.55)}
+.url{position:absolute;left:0;width:412px;text-align:center;white-space:nowrap}
+.url .dom{font-size:13px;font-weight:500;letter-spacing:.1px}
+.url .dom b{display:inline-block;width:11px;height:11px;border:1.3px solid #fff;border-radius:50%;margin-right:5px;position:relative;top:1px}
+.url .dom b:after{content:"";position:absolute;left:3.6px;top:2px;width:1.3px;height:4px;background:#fff}
+.url .sub{font-size:11px;color:#9a9a9f;margin-top:3px}
+.ico{position:absolute;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prog{position:absolute;left:0;top:99px;height:3px;background:#3b82f6}
+
+/* ---------- page (412 px wide, absolute layout) ---------- */
+.page{position:absolute;left:0;top:0;width:412px;height:4548px;overflow:hidden;color:var(--ink);font-family:Forum,serif;
+  background:#f8f3ef url(assets/roses_tile.jpg) 0 0/412px auto repeat-y}
+.page *{position:absolute}
+.t{white-space:nowrap;line-height:1.25}
+.caps{font-family:Forum,serif;text-transform:uppercase;-webkit-text-stroke:.35px currentColor}
+.scr{font-family:"GV Kazakh",cursive;color:var(--script)}
+.mont{font-family:Montserrat,sans-serif}
+.arch{overflow:hidden}
+.arch img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+svg{overflow:visible}
+.circ{border-radius:50%;overflow:hidden;box-shadow:0 2px 6px rgba(80,40,40,.18)}
+.circ img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.foot{left:0;width:412px;overflow:hidden}
+.foot img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.foot .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,22,30,.50),rgba(60,22,30,.42) 45%,rgba(55,20,28,.55))}
+.w{color:#fff}
+.cdn{font-family:LSerif,serif;font-weight:700}
+.cdl{font-family:LSerif,serif;font-weight:400}
+
+/* ---------- intro collage ---------- */
+#intro{position:absolute;left:0;top:0;width:720px;height:1280px}
+#intro .col{position:absolute;overflow:hidden}
+#intro .phone{transform-origin:0 0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="backdrop" src="assets/backdrop.jpg" alt="">
+  <div id="intro"></div>
+  <div class="phone" id="phone">
+    <div class="body"></div>
+    <div class="btn" style="left:-3px;top:150px;height:30px"></div>
+    <div class="btn" style="left:-3px;top:212px;height:58px"></div>
+    <div class="btn" style="left:-3px;top:286px;height:58px"></div>
+    <div class="btn" style="right:-3px;top:250px;height:92px"></div>
+    <div class="bezel"></div>
+    <div class="screen" id="screen">
+      <div class="under" id="under"></div>
+      <div class="pagewrap" id="pagewrap">
+        <div class="page" id="page"></div>
+      </div>
+      <div class="bar topbar" id="topbar">
+        <div class="sb-time">13:00</div>
+        <div class="sb-r"><div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8.5px"></i><i style="height:11px"></i></div><span class="g5">5G</span><div class="bat"></div></div>
+        <div class="url" id="url"><div class="dom"><b></b>amira-qyz-uzatu</div><div class="sub" id="urlsub">шақыру</div></div>
+        <svg class="ico" id="icoX" width="20" height="20" viewBox="0 0 20 20" style="left:22px;top:68px"><path d="M3 3L17 17M17 3L3 17"/></svg>
+        <svg class="ico" id="icoDots" width="22" height="6" viewBox="0 0 22 6" style="left:372px;top:75px;fill:#fff;stroke:none"><circle cx="3" cy="3" r="2"/><circle cx="11" cy="3" r="2"/><circle cx="19" cy="3" r="2"/></svg>
+        <div class="prog" id="prog"></div>
+      </div>
+      <div class="island"><div class="rec"></div><div class="act"></div></div>
+      <div class="bar botbar" id="botbar">
+        <svg class="ico" width="20" height="22" viewBox="0 0 20 22" style="left:31px;top:12px"><path d="M13 3L5 11L13 19"/></svg>
+        <svg class="ico" width="20" height="22" viewBox="0 0 20 22" style="left:114px;top:12px;stroke:#6d6d72"><path d="M7 3L15 11L7 19"/></svg>
+        <svg class="ico" width="24" height="24" viewBox="0 0 24 24" style="left:194px;top:11px"><path d="M3 4L21 11L3 18L7 11Z M7 11H13"/></svg>
+        <svg class="ico" width="24" height="24" viewBox="0 0 24 24" style="left:276px;top:11px"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2.2"/><path d="M12 12L16 8"/></svg>
+        <svg class="ico" width="24" height="24" viewBox="0 0 24 24" style="left:358px;top:11px"><path d="M5 7A9 9 0 1 1 4 13"/><path d="M5 2V7H10"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="anim.js"></script>
+</body>
+</html>
