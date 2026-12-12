@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Анель · Қыз ұзату · видео-шақыру</title>
+<style>
+@font-face{font-family:"Forum";src:url(fonts/Forum-Regular.ttf) format("truetype")}
+@font-face{font-family:"GV Kazakh";src:url(fonts/GreatVibesKZ.woff2) format("woff2")}
+:root{--ink:#3b3b38;--sage:#7d8e8a;--sage-d:#617470;--blue:#8daec4;--deep:#567c91}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#eee}
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:hidden}
+#silk{position:absolute;inset:0;width:720px;height:1280px}
+
+/* ---------- phone ---------- */
+.phone{position:absolute;width:485px;height:993px;border-radius:74px;
+  background:linear-gradient(140deg,#f8f8f9 0%,#a7a9ad 14%,#eeeff0 34%,#c2c4c7 50%,#8e9094 66%,#e6e7e9 84%,#a9abae 100%);
+  box-shadow:0 34px 60px -24px rgba(40,40,50,.42),0 12px 26px rgba(40,40,50,.10),inset 0 0 0 1px rgba(80,82,86,.55),inset 0 0 1px 3px rgba(255,255,255,.55)}
+.phone .btn{position:absolute;width:6px;border-radius:2px;background:linear-gradient(90deg,#808286,#dcdde0 55%,#9fa1a5);box-shadow:0 0 0 .5px rgba(70,72,76,.5)}
+.phone .bezel{position:absolute;inset:8px;border-radius:66px;background:#050505;box-shadow:0 0 0 1px rgba(60,62,66,.6)}
+.phone .screen{position:absolute;left:24px;top:23px;width:438px;height:946px;border-radius:52px;overflow:hidden;background:#f7f6f4}
+.phone .island{position:absolute;left:151px;top:14px;width:136px;height:41px;border-radius:21px;background:#000;z-index:20}
+.phone .island:after{content:"";position:absolute;right:15px;top:12px;width:17px;height:17px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#3a4a6a 0,#121826 45%,#05070b 70%)}
+.phone .vp{position:absolute;left:0;top:90px;width:438px;height:767px;overflow:hidden;background:#faf8f4}
+.phone .bottombar{position:absolute;left:0;top:857px;width:438px;height:89px;background:#fafafa}
+
+/* ---------- page (438 px wide, absolute layout) ---------- */
+.page{position:absolute;left:0;top:0;width:438px;height:5008px;background:#faf8f4;color:var(--ink);font-family:Forum,serif}
+.page *{position:absolute}
+.c{left:0;right:0;text-align:center;white-space:nowrap}
+.caps{font-family:Forum,serif;text-transform:uppercase;letter-spacing:.03em}
+.scr{font-family:"GV Kazakh",cursive;font-weight:400;line-height:1.3;margin-top:-.65em}
+.ln{line-height:1.2;margin-top:-.6em}
+.block{left:0;right:0;text-align:center;white-space:pre-line}
+.deco{pointer-events:none}
+.deco img{position:static;display:block;width:100%;height:auto}
+.flipx img{transform:scaleX(-1)}
+
+.hero{left:0;top:0;width:438px;height:632px;overflow:hidden}
+.hero img{position:absolute;left:0;top:-14px;width:438px;height:657px;object-fit:cover;object-position:50% 30%;transform-origin:34% 34%}
+.circle{border-radius:50%;background:url(assets/blue_tex.jpg) center/cover;box-shadow:0 10px 18px -6px rgba(40,55,70,.38),inset 0 0 22px rgba(255,255,255,.18)}
+.circle>*{color:#fff}
+.card{left:41px;top:1152px;width:356px;height:504px;background:url(assets/paper.jpg) center/cover;
+  box-shadow:5px 9px 14px -4px rgba(30,30,30,.30),0 0 2px rgba(0,0,0,.12)}
+.card svg{left:0;top:0}
+.pill{left:72px;top:1921px;width:295px;height:30px;border:1.3px solid #6e7174;border-radius:16px}
+.wd,.day{width:36px;margin-left:-18px;text-align:center;font-family:Forum,serif;line-height:1.2;margin-top:-.6em}
+.wd{font-size:13.5px;letter-spacing:.04em;color:#444}
+.day{font-size:15.5px;color:#333}
+.mapbtn,.send{background:url(assets/deep_tex.jpg) center/cover;color:#fff;border-radius:40px;text-align:center;font-family:Forum,serif;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 6px -2px rgba(30,50,60,.35)}
+.torn{left:0;top:2645px;width:438px;height:640px}
+.torn .imgwrap{left:0;top:0;width:438px;height:640px;overflow:hidden}
+.torn .imgwrap img{left:-20px;top:-40px;width:478px;height:677px;object-fit:cover}
+.radio{width:22px;height:22px;border:1.5px solid #58595a;border-radius:50%;left:27px;margin-top:-11px}
+.rl{left:62px;font-size:16px;line-height:1.2;margin-top:-.6em;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.footer{left:0;top:4677px;width:438px;height:331px;background:url(assets/deep_tex.jpg) center/cover}
+.footer *{color:#fff}
+.cd{width:76px;margin-left:-38px;text-align:center}
+.cdsep{width:1px;top:4835px;height:72px;background:rgba(255,255,255,.35)}
+
+/* ---------- cover (frame picture + seal) ---------- */
+.cover{position:absolute;left:0;top:0;width:438px;height:767px;overflow:hidden;z-index:10}
+.cover .bg{position:absolute;left:0;top:0;width:438px;height:767px;object-fit:cover}
+.seal{position:absolute;left:127px;top:291px;width:184px;height:184px}
+.seal svg{position:absolute;left:0;top:0;overflow:visible}
+.seal .t1{position:absolute;left:0;right:0;top:79px;text-align:center;font-family:Forum,serif;font-size:19px;letter-spacing:.06em;color:#6d84a0;
+  text-shadow:0 1px 0 rgba(255,255,255,.85),0 -1px 0 rgba(70,95,125,.35)}
+
+/* ---------- intro collage ---------- */
+#intro{position:absolute;inset:0;z-index:50;overflow:hidden;background:#eae6df}
+#intro .bgimg{position:absolute;left:-92px;top:0;width:904px;height:1280px;object-fit:cover;filter:saturate(.9) brightness(1.02)}
+#intro .col{position:absolute;top:0;height:1280px;overflow:hidden;background:#faf8f4;box-shadow:0 0 24px rgba(30,40,60,.25)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="silk" src="assets/silk.jpg" alt="">
+
+  <div class="phone" id="phone" style="left:117px;top:143px">
+    <div class="btn" style="left:-5px;top:190px;height:34px"></div>
+    <div class="btn" style="left:-5px;top:256px;height:62px"></div>
+    <div class="btn" style="left:-5px;top:332px;height:62px"></div>
+    <div class="btn" style="right:-5px;top:292px;height:98px"></div>
+    <div class="bezel"></div>
+    <div class="screen">
+      <div class="island"></div>
+      <div class="vp" id="vp">
+
+        <div class="page" id="page">
+          <!-- HERO -->
+          <div class="deco" id="flHeroL" data-a="up" data-dy="-40" data-at="3.4" style="left:0;top:584px;width:238px"><img class="sw" data-sway="1.2" data-ox="0%" data-oy="0%" src="assets/flA_s.png" alt=""></div>
+          <div class="hero"><img id="portrait" src="assets/portrait.jpg" alt=""></div>
+          <div class="deco" id="flHeroR" data-a="right" data-at="3.3" style="left:244px;top:408px;width:194px"><img class="sw" data-sway="1.3" data-ox="100%" data-oy="100%" src="assets/flB_h.png" alt=""></div>
+          <div class="circle" id="heroCircle" data-a="pop" data-at="3.15" style="left:178px;top:531px;width:238px;height:238px">
+            <div class="c scr" style="top:96px;font-size:76px">Анель</div>
+            <div style="left:54px;top:139px;width:130px;height:1px;background:rgba(255,255,255,.75)"></div>
+            <div class="c caps ln" style="top:187px;font-size:23.5px;letter-spacing:.05em">Қыз ұзату</div>
+          </div>
+
+          <!-- ҚҰРМЕТТІ -->
+          <div class="c scr" data-a="fade" data-at="3.9" style="top:857px;font-size:50px;color:#93a29e">Құрметті</div>
+          <div class="block caps" data-a="up" style="top:907px;font-size:19.5px;line-height:33.8px">Ағайын-туыс, бауырлар,
+Құда-жекжат, нағашы-жиен,
+Бөлелер, құрбы-құрдас,
+Дос-жарандар, әріптестер,
+Көршілер!</div>
+
+          <!-- INVITATION CARD -->
+          <div class="card" data-a="up" data-dy="30">
+            <svg width="356" height="504" viewBox="0 0 356 504">
+              <path d="M24 12H332A12 12 0 0 0 344 24V480A12 12 0 0 0 332 492H24A12 12 0 0 0 12 480V24A12 12 0 0 0 24 12Z" fill="none" stroke="#9aa5b3" stroke-width="1.1"/>
+              <path d="M27 17H329A10 10 0 0 0 339 27V477A10 10 0 0 0 329 487H27A10 10 0 0 0 17 477V27A10 10 0 0 0 27 17Z" fill="none" stroke="#b9c2cd" stroke-width=".7"/>
+            </svg>
+          </div>
+          <div class="c caps ln" data-a="up" style="top:1244px;font-size:20px">Сіздерді</div>
+          <div class="c caps ln" data-a="up" data-d=".1" style="top:1278px;font-size:20px">аяулы қызымыз</div>
+          <div class="c scr" data-a="fade" data-d=".2" style="top:1367px;font-size:52px;color:#5f726e">Анельдің</div>
+          <div class="block caps" data-a="up" data-d=".25" style="top:1424px;font-size:20px;line-height:33px">Ұзату тойына
+арналған ақ
+дастарханымыздың
+қадірлі қонағы
+болуға шақырамыз!</div>
+          <div class="deco" id="flCard" data-a="left" style="left:-10px;top:1062px;width:228px"><img class="sw" data-sway="1.2" data-ox="10%" data-oy="20%" src="assets/flA.png" alt=""></div>
+          <div class="deco" id="butterfly" style="left:333px;top:1222px;width:74px"><img id="bfly" src="assets/butterfly.png" alt=""></div>
+
+          <!-- ТОЙ САЛТАНАТЫ -->
+          <div class="c scr" data-a="fade" style="top:1766px;font-size:46px;color:var(--sage)">Той&nbsp; салтанаты:</div>
+          <div class="c caps ln" data-a="up" data-d=".1" style="top:1835px;font-size:25px">4 ақпан 2027 жыл</div>
+          <div class="c caps ln" data-a="up" data-d=".2" style="top:1874px;font-size:25px">сағат 19:00</div>
+          <div id="cal" data-a="up" data-d=".3" data-y="1921" style="left:0;top:0;width:438px;height:2200px">
+            <div class="pill"></div>
+          </div>
+          <div class="deco" id="birds" data-a="left" style="left:-1px;top:2120px;width:116px"><img class="sw" data-bob="2.5" src="assets/birds.png" alt=""></div>
+          <div class="deco" id="flCal" data-a="right" style="left:316px;top:2098px;width:134px"><img class="sw" data-sway="1.5" data-ox="80%" data-oy="90%" src="assets/flB.png" alt=""></div>
+
+          <!-- МЕКЕН-ЖАЙЫМЫЗ -->
+          <div class="deco" data-a="left" style="left:-8px;top:2268px;width:80px"><img class="sw" data-sway="1.3" data-ox="10%" data-oy="10%" src="assets/sprig_m.png" alt=""></div>
+          <div class="deco" data-a="right" style="left:366px;top:2246px;width:80px"><img class="sw" data-sway="1.3" data-ox="90%" data-oy="10%" src="assets/sprig.png" alt=""></div>
+          <div class="c scr" data-a="fade" style="top:2322px;font-size:46px;color:var(--sage)">Мекен-жайымыз:</div>
+          <div class="c scr" data-a="fade" data-d=".2" style="top:2405px;font-size:54px;color:var(--sage-d)">"Жұлдыз"</div>
+          <div class="c caps ln" data-a="up" data-d=".35" style="top:2474px;font-size:23px">тойханасы</div>
+          <div class="mapbtn" data-a="up" data-d=".5" style="left:79px;top:2530px;width:280px;height:44px;line-height:44px;font-size:17px">2GIS картасын ашу</div>
+
+          <!-- YURT PICTURE WITH TORN EDGES -->
+          <div class="torn" id="torn">
+            <svg id="tornShadow" width="438" height="640" style="left:0;top:0;overflow:visible"></svg>
+            <div class="imgwrap" id="tornImg"><img id="yurt" src="assets/yurt.jpg" alt=""></div>
+            <svg id="tornEdge" width="438" height="640" style="left:0;top:0;overflow:visible"></svg>
+            <svg id="flock" width="438" height="640" style="left:0;top:0;overflow:visible"></svg>
+          </div>
+
+          <!-- ТОЙ ИЕЛЕРІ -->
+          <div class="circle" id="hostCircle" data-a="rise" style="left:46px;top:3458px;width:352px;height:352px">
+            <div class="c scr" style="top:97px;font-size:46px">Той&nbsp; иелері:</div>
+            <div class="c caps ln" style="top:184px;font-size:28.5px;letter-spacing:.05em">Марат – Алмира</div>
+          </div>
+          <div class="deco" id="flHostL" data-a="left" data-d=".15" style="left:-14px;top:3322px;width:205px"><img class="sw" data-sway="1.3" data-ox="10%" data-oy="30%" src="assets/flC.png" alt=""></div>
+          <div class="deco" id="flHostR" data-a="right" data-d=".25" style="left:288px;top:3760px;width:160px"><img class="sw" data-sway="1.5" data-ox="85%" data-oy="90%" src="assets/flB.png" alt=""></div>
+          <div class="block caps" data-a="up" style="left:0;right:auto;width:300px;top:3852px;font-size:19.5px;line-height:34px">Келіңіздер,
+қуанышымыздың
+қадірменді қонағы
+болыңыздар!</div>
+
+          <!-- RSVP -->
+          <div class="block caps" data-a="up" style="top:4094px;font-size:21px;line-height:33px">Тойға қатысуыңызды
+растауыңызды сұраймыз!</div>
+          <div class="caps ln" data-a="up" style="left:27px;top:4214px;font-size:19px">Аты-жөніңіз</div>
+          <div data-a="fade" style="left:27px;top:4284px;width:384px;height:1px;background:#4c4c4a"></div>
+          <div class="caps" data-a="up" style="left:27px;top:4300px;font-size:13.5px;line-height:19px;white-space:pre-line">(Жұбайыңызбен келетін болсаңыз,
+есімдеріңізді бірге жазуыңызды
+сұраймыз)</div>
+          <div class="radio" data-a="up" style="top:4411px"></div><div class="rl" data-a="up" style="top:4411px">Әрине, келемін</div>
+          <div class="radio" data-a="up" data-d=".08" style="top:4448px"></div><div class="rl" data-a="up" data-d=".08" style="top:4448px">Жұбайыммен келемін</div>
+          <div class="radio" data-a="up" data-d=".16" style="top:4484px"></div><div class="rl" data-a="up" data-d=".16" style="top:4484px">Өкінішке қарай, келе алмаймын</div>
+          <div class="send" data-a="up" data-d=".25" style="left:123px;top:4523px;width:193px;height:52px;line-height:52px;font-size:23px;letter-spacing:.05em">Жіберу</div>
+
+          <!-- FOOTER COUNTDOWN -->
+          <div class="footer" id="footer"><svg id="spark" width="438" height="331" style="left:0;top:0"></svg></div>
+          <div class="c caps ln" style="top:4796px;font-size:20px;color:#fff;letter-spacing:.04em">Той салтанатына дейін:</div>
+          <div id="cdBox" style="left:0;top:0;width:438px"></div>
+        </div><!-- /page -->
+
+        <div class="cover" id="cover">
+          <img class="bg" id="coverImg" src="assets/frame.jpg" alt="">
+          <div class="seal" id="seal">
+            <svg width="184" height="184" viewBox="0 0 150 150">
+              <defs>
+                <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+                  <stop offset="0" stop-color="#f6f9fc"/><stop offset=".42" stop-color="#cfdbe8"/><stop offset=".82" stop-color="#9fb3c8"/><stop offset="1" stop-color="#8399b1"/>
+                </radialGradient>
+                <radialGradient id="disc" cx="62%" cy="70%" r="80%">
+                  <stop offset="0" stop-color="#eef3f8"/><stop offset=".6" stop-color="#d5e0eb"/><stop offset="1" stop-color="#b8c8d8"/>
+                </radialGradient>
+                <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="sealClip"><path id="sealPathClip"/></clipPath>
+                <filter id="sealShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#33445a" flood-opacity=".38"/></filter>
+              </defs>
+              <path id="sealPath" fill="url(#wax)" filter="url(#sealShadow)"/>
+              <circle cx="75" cy="75" r="51" fill="url(#disc)" stroke="#f7fafd" stroke-width="1.6"/>
+              <circle cx="75" cy="75" r="51" fill="none" stroke="#8ea3ba" stroke-width=".8" transform="translate(.8 .8)" opacity=".7"/>
+              <circle cx="75" cy="75" r="45" fill="none" stroke="#b19a69" stroke-width=".7" stroke-dasharray="1.2 2.4"/>
+              <g fill="none" stroke="#b19a69" stroke-width="1.1" stroke-linecap="round">
+                <path d="M75 34C72 39 72 43 75 47C78 43 78 39 75 34Z"/>
+                <path d="M75 47C69 46 63 48 59 52M75 47C81 46 87 48 91 52M61 52C63 49 66 49 67 51M89 52C87 49 84 49 83 51"/>
+                <path d="M75 116C72 111 72 107 75 103C78 107 78 111 75 116Z"/>
+                <path d="M75 103C69 104 63 102 59 98M75 103C81 104 87 102 91 98M61 98C63 101 66 101 67 99M89 98C87 101 84 101 83 99"/>
+              </g>
+              <g clip-path="url(#sealClip)"><rect id="sealShine" x="-60" y="-10" width="46" height="170" fill="url(#shine)" transform="rotate(20 75 75)"/></g>
+            </svg>
+            <div class="t1">ҚЫЗ ҰЗАТУ</div>
+          </div>
+        </div>
+
+      </div><!-- /vp -->
+      <div class="bottombar"></div>
+    </div>
+  </div>
+
+  <div id="intro"></div>
+</div>
+<script src="anim.js"></script>
+</body>
+</html>
