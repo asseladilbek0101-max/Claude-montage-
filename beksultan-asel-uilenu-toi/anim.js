@@ -2,15 +2,15 @@
 // render.js calls window.renderFrame(i) for every frame and screenshots the page.
 (() => {
 'use strict';
-const FPS = 30, DUR = 29.0;
+const FPS = 30, DUR = 33.0;
 const VP_H = 767, PAGE_H = 5328, MAX_SCROLL = PAGE_H - VP_H;
 const INTRO_END = 0.93;            // collage cover, then hard cut to the phone
-const ZOOM = [0.93, 3.7];          // slow push-in on the closed envelope
-const FLAP = [2.85, 3.6];          // the flap lifts with the seal
-const COVER_FADE = [3.42, 3.88];   // the envelope dissolves into the hero
+const ZOOM = [0.93, 5.6];          // slow push-in on the closed envelope
+const FLAP = [2.9, 5.2];           // the flap slowly lifts with the seal
+const COVER_FADE = [5.0, 5.9];     // the envelope dissolves into the hero, then the names are written
 // momentum "flicks" like a finger scroll: [start time, target scroll]
-const FLICKS = [[4.8, 353], [6.3, 630], [7.7, 941], [9.3, 1420], [11.0, 1820], [13.3, 2454],
-                [15.9, 2901], [18.4, 3376], [20.9, 3745], [23.2, 4193], [25.6, MAX_SCROLL]];
+const FLICKS = [[8.7, 353], [10.2, 630], [11.6, 941], [13.2, 1420], [14.9, 1820], [17.2, 2454],
+                [19.8, 2901], [22.3, 3376], [24.8, 3745], [27.1, 4193], [29.5, MAX_SCROLL]];
 // countdown: the moment the video starts, and the celebration (Shymkent time)
 const NOW0 = Date.parse('2026-12-15T13:00:00+05:00');
 const TOI = Date.parse('2027-12-24T19:00:00+05:00');
@@ -208,12 +208,12 @@ function setCover(t) {
   const z = 1 + 0.27 * easeInOut((t - ZOOM[0]) / (ZOOM[1] - ZOOM[0]));
   $('#envz').style.transform = `scale(${z.toFixed(4)})`;
   const p = easeInOut((t - FLAP[0]) / (FLAP[1] - FLAP[0]));
-  const c = 1 - 0.25 * p;
+  const c = 1 - 0.4 * p;
   $('#flapBox').style.transform = `scaleY(${c.toFixed(4)})`;
   $('#eFlap').style.filter = `brightness(${(1 + 0.05 * p).toFixed(3)})`;
   const y = TIP * c - 8 * c, rot = Math.acos(clamp(c, .2, 1)) * 180 / Math.PI;
   $('#seal').style.transform = `translate(219px, ${y.toFixed(2)}px) perspective(700px) rotateX(${(rot * .8).toFixed(2)}deg) scale(${(1 + .05 * p).toFixed(4)})`;
-  const sh = clamp((t - 1.3) / 1.1);
+  const sh = clamp((t - 1.4) / 1.4);
   $('#sealShine').setAttribute('x', (-70 + sh * 280).toFixed(1));
 }
 
@@ -248,11 +248,11 @@ function prepare() {
   buildIntro();               // clones show every element in its final state
   // trigger time: when the element's top enters the lower part of the screen
   const ts = []; for (let t = 0; t <= DUR; t += 1 / 60) ts.push([t, scrollAt(t)]);
-  const enter = y => { for (const [t, s] of ts) if (s + VP_H * 0.9 > y + 20) return Math.max(t, 3.6); return DUR; };
+  const enter = y => { for (const [t, s] of ts) if (s + VP_H * 0.9 > y + 20) return Math.max(t, 5.6); return DUR; };
   $$('[data-a]', page).forEach(el => {
     const y = el.dataset.y ? +el.dataset.y : el.offsetTop;
     const at = el.dataset.at ? +el.dataset.at : enter(y);
-    anims.push({ el, kind: el.dataset.a, t0: at + (+el.dataset.d || 0), dy: +el.dataset.dy || 24 });
+    anims.push({ el, kind: el.dataset.a, t0: at + (+el.dataset.d || 0), dy: +el.dataset.dy || 24, wd: +el.dataset.wd || 1.3 });
   });
   $$('img.sw', page).forEach(el => {
     el.style.transformOrigin = `${el.dataset.ox || '50%'} ${el.dataset.oy || '50%'}`;
@@ -275,6 +275,14 @@ function applyAnim(a, t) {
     case 'right':{ const e = easeOut(x / 1.2); o = clamp(x / .6); tr = `translateX(${(1 - e) * 70}px)`; break; }
     case 'pop':  { const e = easeBack(x / .95); o = clamp(x / .45); tr = `scale(${.62 + .38 * e})`; break; }
     case 'rise': { const e = easeOut(x / 1.3); o = clamp(x / .7); tr = `translateY(${(1 - e) * 80}px)`; break; }
+    case 'write': {
+      // handwriting: the name is revealed from left to right behind a soft edge
+      const u = clamp(x / a.wd), e = easeInOut(u);
+      o = clamp(x / .25); tr = `translateY(${((1 - easeOut(u)) * 5).toFixed(2)}px)`;
+      const m = u >= 1 ? 'none' : `linear-gradient(90deg,#000 ${(e * 118 - 16).toFixed(2)}%,rgba(0,0,0,0) ${(e * 118).toFixed(2)}%)`;
+      a.el.style.webkitMaskImage = m; a.el.style.maskImage = m;
+      break;
+    }
   }
   a.el.style.opacity = o.toFixed(3);
   a.el.style.transform = tr;
@@ -301,7 +309,7 @@ function render(t) {
     w.el.style.transform = `translateY(${bob.toFixed(2)}px) rotate(${rot.toFixed(3)}deg)`;
   }
   // portrait: slow push-in (Ken Burns)
-  const kb = easeInOut((t - 3.3) / 7.5);
+  const kb = easeInOut((t - 5.0) / 7.5);
   $('#portrait').style.transform = `scale(${(1.08 - .08 * kb).toFixed(4)}) translate(${(-4 + 4 * kb).toFixed(2)}px, ${(5 - 5 * kb).toFixed(2)}px)`;
   // swallows picture: parallax + slow zoom while it passes through the screen
   const tornTop = 2965, p = clamp((s - (tornTop - VP_H)) / (640 + VP_H));
