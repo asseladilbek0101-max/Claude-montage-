@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Самат &amp; Алина · Үйлену той · видео-шақыру</title>
+<style>
+@font-face{font-family:"Forum";src:url(fonts/Forum-Regular.ttf) format("truetype")}
+@font-face{font-family:"GV Kazakh";src:url(fonts/GreatVibesKZ.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:400;src:url(fonts/Montserrat-400.ttf) format("truetype")}
+@font-face{font-family:"Montserrat";font-weight:500;src:url(fonts/Montserrat-500.ttf) format("truetype")}
+:root{--ink:#3d2427;--wine:#6e1f28;--rose:#b2827f;--olive:#77733f;--soft:#a6a06d;--cream:#f2e7d7;--gold:#c9ad7a;--paper:#ebe6e1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#eee}
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:hidden}
+#silk{position:absolute;inset:0;width:720px;height:1280px}
+
+/* ---------- phone ---------- */
+.phone{position:absolute;width:485px;height:993px;border-radius:74px;
+  background:linear-gradient(140deg,#f8f8f9 0%,#a7a9ad 14%,#eeeff0 34%,#c2c4c7 50%,#8e9094 66%,#e6e7e9 84%,#a9abae 100%);
+  box-shadow:0 34px 60px -24px rgba(40,40,50,.42),0 12px 26px rgba(40,40,50,.10),inset 0 0 0 1px rgba(80,82,86,.55),inset 0 0 1px 3px rgba(255,255,255,.55)}
+.phone .btn{position:absolute;width:6px;border-radius:2px;background:linear-gradient(90deg,#808286,#dcdde0 55%,#9fa1a5);box-shadow:0 0 0 .5px rgba(70,72,76,.5)}
+.phone .bezel{position:absolute;inset:8px;border-radius:66px;background:#050505;box-shadow:0 0 0 1px rgba(60,62,66,.6)}
+.phone .screen{position:absolute;left:24px;top:23px;width:438px;height:946px;border-radius:52px;overflow:hidden;background:#fbfbfb}
+.phone .island{position:absolute;left:151px;top:14px;width:136px;height:41px;border-radius:21px;background:#000;z-index:20}
+.phone .island:after{content:"";position:absolute;right:15px;top:12px;width:17px;height:17px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#3a4a6a 0,#121826 45%,#05070b 70%)}
+.phone .vp{position:absolute;left:0;top:72px;width:438px;height:805px;overflow:hidden;background:var(--paper)}
+.urlbar{position:absolute;left:0;top:762px;width:438px;height:43px;background:#fbfbfb;z-index:30}
+.urlbar *{position:absolute}
+.urlbar .pill{left:96px;top:6px;width:246px;height:32px;border-radius:16px;background:#f0f0f1}
+.urlbar .ic{top:9px;color:#8a8b8f;font:500 15px/24px Montserrat,sans-serif}
+.scrollbar{position:absolute;right:3px;top:0;width:3px;height:46px;border-radius:2px;background:rgba(60,60,66,.45);z-index:25;opacity:0}
+
+/* ---------- page (438 px wide, absolute layout) ---------- */
+.page{position:absolute;left:0;top:0;width:438px;height:6014px;background:var(--paper);color:var(--ink);font-family:Forum,serif}
+.page *{position:absolute}
+.c{left:0;right:0;text-align:center;white-space:nowrap}
+.caps{font-family:Forum,serif;text-transform:uppercase;letter-spacing:.03em}
+.scr{font-family:"GV Kazakh",cursive;font-weight:400;line-height:1.3;margin-top:-.65em;letter-spacing:.02em}
+.scr.wr{padding:.35em 0;margin-top:-1em}
+.ln{line-height:1.2;margin-top:-.6em}
+.block{left:0;right:0;text-align:center;white-space:pre-line}
+.deco{pointer-events:none}
+.deco img{position:static;display:block;width:100%;height:auto}
+
+.hero{left:0;top:0;width:438px;height:780px;overflow:hidden;background:var(--paper)}
+.hero .ph{left:0;top:0;width:438px;height:779px;transform-origin:50% 30%}
+.hero .ph img{left:0;top:0;width:438px;height:779px}
+.cl{font-family:Forum,serif;color:#86353b;line-height:1;white-space:nowrap}
+.hn{font-family:"GV Kazakh",cursive;line-height:1;white-space:nowrap;color:var(--wine);padding:.4em .5em;margin:-.4em 0 0 -.5em;letter-spacing:.03em}
+.badge{left:173px;top:802px;width:92px;height:92px}
+.badge svg{left:0;top:0;overflow:visible}
+
+.card{left:0;top:1220px;width:438px;height:375px;background:url(assets/card.jpg) 0 0/438px 375px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 24px,#000 calc(100% - 24px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 24px,#000 calc(100% - 24px),rgba(0,0,0,0) 100%)}
+.frame{border:1px solid rgba(134,53,59,.55)}
+.frame:after{content:"";position:absolute;left:5px;top:5px;right:5px;bottom:5px;border:.8px solid rgba(119,115,63,.5)}
+.arch{left:69px;top:1700px;width:300px;height:380px;border-radius:150px 150px 16px 16px;overflow:hidden;background:#3a1015;box-shadow:0 12px 24px -12px rgba(60,15,20,.6)}
+.arch img{left:0;top:0;width:300px;height:380px}
+.arch .in{left:9px;top:9px;width:282px;height:362px;border-radius:141px 141px 10px 10px;border:1px solid rgba(220,196,150,.55)}
+.ct{color:var(--cream)}
+.pillc{left:75px;top:2120px;width:286px;height:28px;border:1.2px solid #8a6a66;border-radius:15px}
+.wd,.day{width:36px;margin-left:-18px;text-align:center;font-family:Forum,serif;line-height:1.2;margin-top:-.6em}
+.wd{font-size:14px;letter-spacing:.04em;color:#4a2f31}
+.day{font-size:16px;color:#3c2628}
+.prog{left:18px;top:2410px;width:400px;height:515px;border-radius:18px;overflow:hidden;background:#2a0c10;box-shadow:0 10px 22px -10px rgba(50,12,18,.6)}
+.prog img{left:0;top:0;width:400px;height:515px}
+.prog .in{left:9px;top:9px;width:382px;height:497px;border:1px solid rgba(236,222,200,.42);border-radius:12px}
+.pt{color:#f3e9dd}
+.venue{left:79px;top:3150px;width:280px;height:373px;border-radius:140px 140px 14px 14px;overflow:hidden;box-shadow:0 12px 22px -12px rgba(40,30,20,.55)}
+.venue img{left:0;top:0;width:280px;height:373px;transform-origin:50% 60%}
+.venue .in{left:8px;top:8px;width:264px;height:357px;border-radius:132px 132px 9px 9px;border:1px solid rgba(255,248,236,.6)}
+.mapbtn,.send{background:url(assets/tex.jpg) center/cover;color:#fff;border-radius:40px;text-align:center;font-family:Forum,serif;text-transform:uppercase;letter-spacing:.03em;box-shadow:0 3px 7px -2px rgba(60,15,20,.45)}
+.hosts{left:0;top:3870px;width:438px;height:550px;background:url(assets/hosts.jpg) 0 0/438px 550px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 30px,#000 calc(100% - 34px),rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0,#000 30px,#000 calc(100% - 34px),rgba(0,0,0,0) 100%)}
+.radio{width:23px;height:23px;border:1.6px solid #86625f;border-radius:50%;left:26px;margin-top:-11.5px}
+.rl{left:61px;font-size:17.5px;line-height:1.2;margin-top:-.6em;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;color:#3d2427}
+.footer{left:0;top:5454px;width:438px;height:560px;overflow:hidden;background:#141a10}
+.footer img{left:0;top:0;width:438px;height:560px}
+.cd{width:76px;margin-left:-38px;text-align:center;font-family:Montserrat,sans-serif;color:#fff}
+.cdsep{width:1px;top:5605px;height:66px;background:rgba(255,255,255,.32)}
+
+/* ---------- cover: the lace envelope on burgundy flowers ---------- */
+.cover{position:absolute;left:0;top:0;width:438px;height:805px;overflow:hidden;z-index:10;background:#3a0f14}
+.cover *{position:absolute}
+:is(#cbg,.x-cbg){left:0;top:0;width:438px;height:804px;transform-origin:50% 45%}
+:is(#cbg,.x-cbg) img{left:0;top:0;width:438px;height:804px}
+.cmono{left:174px;top:58px;width:150px;height:158px;transform:scale(.6);transform-origin:0 0}
+.cmono svg{left:0;top:0;overflow:visible}
+.cml{font-family:"GV Kazakh",cursive;color:#efe2cc;line-height:1;white-space:nowrap}
+.ccap{left:0;right:0;text-align:center;white-space:nowrap;font-family:Forum,serif;text-transform:uppercase;color:#efe3d1;font-size:13.5px;letter-spacing:.22em;line-height:1.2;margin-top:-.6em}
+.cn{font-family:"GV Kazakh",cursive;line-height:1;white-space:nowrap;color:#f3e8d6;padding:.4em .5em;margin:-.4em 0 0 -.5em;letter-spacing:.03em;text-shadow:0 1px 6px rgba(30,0,5,.35)}
+.el{left:39px;top:336px;width:360px;height:231.4px}
+.el img{left:0;top:0;width:360px;height:231.4px}
+:is(#eShadow,.x-eShadow){left:44px;top:344px;width:350px;height:224px;border-radius:6px;box-shadow:0 14px 26px rgba(20,0,4,.55),0 3px 7px rgba(20,0,4,.4)}
+:is(#eFlap,.x-eFlap){transform-origin:180px 6.4px}
+:is(#seal,.x-seal){left:141.4px;top:88.2px;width:81.7px;height:85.4px}
+:is(#seal,.x-seal) img{left:0;top:0;width:81.7px;height:85.4px;filter:drop-shadow(0 2px 2.5px rgba(30,25,10,.45))}
+:is(#ccardW,.x-ccardW){left:0;top:0;width:438px;height:805px}
+:is(#ccard,.x-ccard){left:0;top:0;width:438px;height:779px;transform-origin:0 0}
+:is(#ccard,.x-ccard) img{left:0;top:0;width:438px;height:779px}
+:is(#tap,.x-tap){left:220.8px;top:471px;width:0;height:0}
+:is(#tap,.x-tap) i{left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,.9);opacity:0}
+
+/* ---------- intro collage ---------- */
+#intro{position:absolute;inset:0;z-index:50;overflow:hidden;background:#3a0f14}
+#intro .bgimg{position:absolute;left:-92px;top:-38px;width:904px;height:1356px}
+#intro .col{position:absolute;top:0;height:1280px;overflow:hidden;background:var(--paper);box-shadow:0 0 24px rgba(20,0,5,.45)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="silk" src="assets/silk.jpg" alt="">
+
+  <div class="phone" id="phone" style="left:117px;top:143px">
+    <div class="btn" style="left:-5px;top:190px;height:34px"></div>
+    <div class="btn" style="left:-5px;top:256px;height:62px"></div>
+    <div class="btn" style="left:-5px;top:332px;height:62px"></div>
+    <div class="btn" style="right:-5px;top:292px;height:98px"></div>
+    <div class="bezel"></div>
+    <div class="screen">
+      <div class="island"></div>
+      <div class="vp" id="vp">
+
+        <div class="page" id="page">
+          <!-- HERO: the crest on embossed paper, swans and anthuriums -->
+          <div class="hero" id="hero">
+            <div class="ph" id="heroPh"><img src="assets/hero.jpg" alt=""></div>
+            <div class="cl" id="hC" style="left:186px;top:92px;font-size:46px">С</div>
+            <div class="cl" id="hA" style="left:210px;top:121px;font-size:46px">А</div>
+            <div class="c caps ln" id="hLabel" style="top:338px;font-size:14px;letter-spacing:.3em;color:var(--olive)">Үйлену той</div>
+            <div class="hn" id="nS" style="left:60px;top:398px;font-size:46px">Самат</div>
+            <div class="hn" id="nA" style="left:196px;top:403px;font-size:34px;color:#8f8a58">&amp;</div>
+            <div class="hn" id="nL" style="left:238px;top:398px;font-size:46px">Алина</div>
+            <div class="c caps ln" id="pv1" style="top:458px;font-size:14.5px;letter-spacing:.05em;color:#5e4a46">Ғашықтың тілі - тілсіз тіл,</div>
+            <div class="c caps ln" id="pv2" style="top:478px;font-size:14.5px;letter-spacing:.05em;color:#5e4a46">көзбен көр де, ішпен біл</div>
+            <div class="c scr" id="hDate" style="top:702px;font-size:30px;color:var(--wine)">28.11.2026</div>
+            <svg id="heroSpark" width="438" height="770" style="left:0;top:0"></svg>
+            <svg id="tornHero" width="438" height="780" style="left:0;top:0;overflow:visible"></svg>
+          </div>
+
+          <!-- music badge (the video has no sound, so it shows the note) -->
+          <div class="badge" id="badge">
+            <svg width="92" height="92" viewBox="0 0 92 92">
+              <defs><path id="ring" d="M46 46m-35 0a35 35 0 1 1 70 0a35 35 0 1 1 -70 0"/></defs>
+              <g id="ringText"><text font-family="Montserrat" font-weight="500" font-size="8.6" fill="#5a2228" letter-spacing=".55"><textPath href="#ring">пауза / әуенді қосу / пауза / әуенді қосу /</textPath></text></g>
+              <circle cx="46" cy="46" r="24" fill="none" stroke="#5a2228" stroke-width="2.2"/>
+              <path d="M40.5 53.5V37.5L54.5 34.5V50.5" fill="none" stroke="#5a2228" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M40.5 41L54.5 38" stroke="#5a2228" stroke-width="2.4"/>
+              <ellipse cx="37.6" cy="54" rx="3.6" ry="2.9" fill="#5a2228" transform="rotate(-18 37.6 54)"/>
+              <ellipse cx="51.6" cy="51" rx="3.6" ry="2.9" fill="#5a2228" transform="rotate(-18 51.6 51)"/>
+            </svg>
+          </div>
+
+          <!-- ҚҰРМЕТТІ ҚОНАҚТАР -->
+          <div class="c scr" data-a="fade" data-at="13.1" style="top:944px;font-size:44px;color:var(--soft)">Құрметті&nbsp; қонақтар!</div>
+          <div class="c caps ln" data-a="up" data-at="13.4" style="top:998px;font-size:19px">Құрметті қонақтар!</div>
+          <div class="deco" data-a="pop" data-at="13.6" style="left:22px;top:968px;width:50px"><img class="sw" data-sway="3" data-ox="80%" data-oy="60%" src="assets/orch2.png" alt=""></div>
+          <div class="block caps" data-a="up" data-at="13.7" style="top:1040px;font-size:18px;line-height:27.2px">Ағайын-туыс, бауырлар,
+Құда-жекжат, нағашы-жиен,
+Бөлелер, құрбы-құрдас,
+Дос-жарандар, әріптестер,
+Көршілер!</div>
+
+          <!-- INVITATION CARD (embossed paper with the bouquet) -->
+          <div class="card" id="card" data-a="up" data-dy="30"></div>
+          <div class="frame" data-a="fade" data-y="1230" data-d=".2" style="left:30px;top:1236px;width:378px;height:343px"></div>
+          <div class="deco" id="bqCard" data-a="right" data-y="1210" data-d=".3" style="left:296px;top:1146px;width:170px"><img class="sw" data-sway="1.4" data-ox="45%" data-oy="35%" src="assets/bq.png" alt=""></div>
+          <div class="deco" data-a="left" data-y="1500" data-d=".2" style="left:-12px;top:1528px;width:150px"><img class="sw" data-sway="2" data-ox="90%" data-oy="60%" src="assets/euc.png" alt=""></div>
+          <div class="c caps ln" data-a="up" data-y="1230" data-d=".35" style="top:1292px;font-size:17px;letter-spacing:.06em">Сіздерді</div>
+          <div class="c caps ln" data-a="up" data-y="1230" data-d=".45" style="top:1315px;font-size:17px;letter-spacing:.06em">балаларымыз</div>
+          <div class="c scr wr" data-a="write" data-y="1230" data-d=".7" data-wd="1.0" style="top:1352px;font-size:43px;color:var(--wine)">Самат</div>
+          <div class="c scr" data-a="pop" data-y="1230" data-d="1.55" style="top:1381px;font-size:25px;color:#8f8a58">&amp;</div>
+          <div class="c scr wr" data-a="write" data-y="1230" data-d="1.7" data-wd="1.2" style="top:1408px;font-size:42px;color:var(--wine)">Алинаның</div>
+          <div class="block caps" data-a="up" data-y="1230" data-d="2.3" style="top:1458px;font-size:16px;line-height:22px;letter-spacing:.035em">Үйлену тойына арналған
+ақ дастарханымыздың
+қадірлі қонағы
+болуға шақырамыз!</div>
+
+          <!-- ТОЙ САЛТАНАТЫ (arched window of burgundy flowers) -->
+          <div class="c scr" data-a="fade" style="top:1660px;font-size:46px;color:var(--wine)">Той&nbsp; салтанаты:</div>
+          <div class="arch" id="arch" data-a="up" data-d=".15" data-dy="30"><img id="archImg" src="assets/date.jpg" alt=""><svg id="archSpark" width="300" height="380" style="left:0;top:0"></svg><div class="in"></div></div>
+          <div class="deco" data-a="right" data-y="1700" data-d=".5" style="left:322px;top:1706px;width:108px"><img class="sw" data-sway="2.2" data-ox="30%" data-oy="90%" src="assets/spray.png" alt=""></div>
+          <div id="dateTxt" style="left:0;top:0;width:438px;height:10px" data-a="fade" data-y="1700" data-d=".55">
+            <div class="c scr ct" style="top:1834px;font-size:56px">28</div>
+            <div class="c caps ln ct" style="top:1888px;font-size:24px;letter-spacing:.1em">Қараша</div>
+            <div class="c scr ct" style="top:1933px;font-size:46px">2026</div>
+          </div>
+          <svg id="dHeartSvg" width="100" height="84" viewBox="0 0 100 84" style="left:169px;top:1943px;overflow:visible">
+            <path id="dHeart" d="M50 78C39 68 12 55 10 33C8.5 18 19 8 31 8C40 8 46 13 50 20C54 13 60 8 69 8C81 8 91.5 18 90 33C88 55 61 68 50 78Z" fill="none" stroke="#dcc497" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <div class="c scr ct" id="time17" data-a="pop" data-y="1700" data-d="1.4" style="top:1982px;font-size:32px">17:00</div>
+          <div id="cal" data-a="up" data-y="2120" style="left:0;top:0;width:438px;height:2500px">
+            <div class="pillc"></div>
+          </div>
+
+          <!-- ТОЙ БАҒДАРЛАМАСЫ (the table with candles) -->
+          <div class="prog" id="prog" data-a="up" data-dy="36">
+            <img id="progImg" src="assets/prog.jpg" alt="">
+            <svg id="progSpark" width="400" height="515" style="left:0;top:0"></svg>
+            <div class="in"></div>
+          </div>
+          <div class="deco" id="calla" data-a="right" data-y="2440" style="left:292px;top:2386px;width:150px"><img class="sw" data-sway="1.3" data-ox="30%" data-oy="5%" src="assets/calla.png" alt=""></div>
+          <div class="deco" id="pin" data-a="pop" data-y="2440" data-d=".5" style="left:300px;top:2364px;width:78px"><img src="assets/seal.png" alt="" style="filter:drop-shadow(0 3px 4px rgba(30,10,10,.45))"></div>
+          <div class="c scr pt" data-a="fade" data-y="2490" data-d=".1" style="top:2614px;font-size:40px;color:#efe0c8">Той&nbsp; бағдарламасы:</div>
+          <div class="pt ln" data-a="up" data-y="2490" data-d=".35" style="left:91px;top:2686px;font-size:28px;font-family:Forum">17:00</div>
+          <div class="pt caps ln" data-a="up" data-y="2490" data-d=".45" style="left:91px;top:2716px;font-size:15.5px">Беташар</div>
+          <svg data-a="fade" data-y="2490" data-d=".55" width="10" height="30" style="left:94px;top:2726px"><g fill="rgba(243,233,221,.7)"><circle cx="5" cy="7" r="1.1"/><circle cx="5" cy="15" r="1.1"/><circle cx="5" cy="23" r="1.1"/></g></svg>
+          <div class="pt ln" data-a="up" data-y="2490" data-d=".65" style="left:91px;top:2770px;font-size:28px;font-family:Forum">18:00</div>
+          <div class="pt caps ln" data-a="up" data-y="2490" data-d=".75" style="left:91px;top:2800px;font-size:15.5px">Тойдың</div>
+          <div class="pt caps ln" data-a="up" data-y="2490" data-d=".8" style="left:91px;top:2821px;font-size:15.5px">басты бөлімі</div>
+          <svg data-a="fade" data-y="2490" data-d=".9" width="10" height="30" style="left:94px;top:2832px"><g fill="rgba(243,233,221,.7)"><circle cx="5" cy="7" r="1.1"/><circle cx="5" cy="15" r="1.1"/><circle cx="5" cy="23" r="1.1"/></g></svg>
+          <div class="deco" data-a="left" data-y="2880" style="left:-16px;top:2880px;width:160px"><img class="sw" data-sway="1.6" data-ox="10%" data-oy="80%" src="assets/euc.png" alt="" style="transform:scaleX(-1)"></div>
+          <div class="deco" data-a="right" data-y="2880" data-d=".2" style="left:348px;top:2884px;width:66px"><img class="sw" data-sway="3" data-ox="40%" data-oy="80%" src="assets/orch.png" alt=""></div>
+
+          <!-- МЕКЕН-ЖАЙЫМЫЗ (the long table with the olive cloth) -->
+          <div class="c scr" data-a="fade" style="top:3105px;font-size:44px;color:var(--wine)">Мекен-жайымыз:</div>
+          <div class="venue" id="venue" data-a="up" data-d=".15" data-dy="30"><img id="venueImg" src="assets/venue.jpg" alt=""><div class="in"></div></div>
+          <div class="c caps ln" data-a="up" data-d=".15" style="top:3568px;font-size:20px">Алматы қаласы,</div>
+          <div class="c caps ln" data-a="up" data-d=".22" style="top:3597px;font-size:20px">"Millenium"</div>
+          <div class="c caps ln" data-a="up" data-d=".29" style="top:3625px;font-size:20px">мейрамханасы</div>
+          <div class="c scr" data-a="fade" data-d=".4" style="top:3681px;font-size:48px;color:var(--wine)">"Happiness&nbsp; Hall"</div>
+          <div class="c caps ln" data-a="up" data-d=".5" style="top:3736px;font-size:20px">залы</div>
+          <div class="mapbtn" data-a="up" data-d=".6" style="left:98px;top:3782px;width:242px;height:40px;line-height:41px;font-size:15px">2GIS картасын ашу</div>
+          <div class="deco" data-a="pop" data-d=".9" style="left:330px;top:3744px;width:46px"><img class="sw" data-sway="5" data-ox="20%" data-oy="60%" src="assets/orch.png" alt=""></div>
+
+          <!-- ТОЙ ИЕЛЕРІ (the burgundy lace envelope with the olive card) -->
+          <div class="hosts" id="hosts" data-a="up" data-dy="34"></div>
+          <div class="c scr wr" data-a="write" data-y="3990" data-d=".5" data-wd="1.1" style="top:4181px;font-size:34px;color:#f1e6d4">Той&nbsp; иелері:</div>
+          <div class="c caps ln" data-a="up" data-y="3990" data-d="1.3" style="top:4220px;font-size:15px;letter-spacing:.06em;color:#efe5d5">Ата - әжесі,</div>
+          <div class="c caps ln" data-a="up" data-y="3990" data-d="1.45" style="top:4242px;font-size:15px;letter-spacing:.06em;color:#efe5d5">Нұржан - Айнұр</div>
+
+          <!-- ҚОСЫМША АҚПАРАТ -->
+          <div class="c scr" data-a="fade" style="top:4499px;font-size:44px;color:var(--wine)">Қосымша&nbsp; ақпарат:</div>
+          <div class="block" data-a="up" data-d=".2" style="top:4565px;font-size:19.5px;line-height:33px">Біздің қонақтарымыздың бізбен бірге
+көңіл көтеріп, керемет демалуын
+қалаймыз. Сол себепті сіздерден
+тойымызға кішкентай балаларсыз
+келулеріңізді сұраймыз.
+Түсіністік танытқандарыңызға рахмет!</div>
+
+          <!-- RSVP -->
+          <div class="deco" data-a="fade" data-y="4950" style="left:250px;top:4930px;width:200px"><img src="assets/bq.png" alt="" style="opacity:.17"></div>
+          <div class="block caps" data-a="up" style="top:4867px;font-size:24px;line-height:34px;color:var(--wine)">Тойға қатысуыңызды
+растауыңызды сұраймыз!</div>
+          <div class="caps ln" data-a="up" style="left:25px;top:5009px;font-size:21px">Аты-жөніңіз</div>
+          <div data-a="fade" style="left:25px;top:5081px;width:386px;height:1.2px;background:#5a3c3e"></div>
+          <div class="caps" data-a="up" style="left:25px;top:5106px;font-size:15.5px;line-height:20.5px;white-space:pre-line;color:#4a3234">(Жұбайыңызбен келетін болсаңыз,
+есімдеріңізді бірге жазуыңызды
+сұраймыз)</div>
+          <div class="radio" data-a="up" style="top:5215px"></div><div class="rl" data-a="up" style="top:5215px">Әрине, келемін</div>
+          <div class="radio" data-a="up" data-d=".08" style="top:5251px"></div><div class="rl" data-a="up" data-d=".08" style="top:5251px">Жұбайыммен келемін</div>
+          <div class="radio" data-a="up" data-d=".16" style="top:5287px"></div><div class="rl" data-a="up" data-d=".16" style="top:5287px">Өкінішке қарай, келе алмаймын</div>
+          <div class="send" data-a="up" data-d=".25" style="left:133px;top:5324px;width:170px;height:54px;line-height:55px;font-size:22px;letter-spacing:.06em">Жіберу</div>
+
+          <!-- FOOTER COUNTDOWN (the hands) -->
+          <div class="footer" id="footer"><img id="footImg" src="assets/foot.jpg" alt=""><div style="left:0;top:0;width:438px;height:560px;background:linear-gradient(180deg,rgba(12,14,6,.5) 0,rgba(12,14,6,.42) 42%,rgba(12,14,6,.08) 70%,rgba(12,14,6,.2) 100%)"></div><svg id="spark" width="438" height="560" style="left:0;top:0"></svg></div>
+          <div class="c caps ln" style="top:5574px;font-size:20px;color:#fff;letter-spacing:.05em">Той салтанатына дейін:</div>
+          <div id="cdBox" style="left:0;top:0;width:438px"></div>
+        </div><!-- /page -->
+
+        <div class="cover" id="cover">
+          <div id="cbg"><img src="assets/cover_bg.jpg" alt=""></div>
+          <div class="cmono" id="cmono">
+            <svg width="150" height="158" viewBox="0 0 150 158"><g id="cmonoFrame" fill="none" stroke="#e3cfa6" stroke-width="1.5" stroke-linecap="round"></g></svg>
+            <div class="cml" id="cmC" style="left:38px;top:38px;font-size:50px">С</div>
+            <div class="cml" id="cmA" style="left:64px;top:74px;font-size:48px">А</div>
+          </div>
+          <div class="ccap" id="ccap" style="top:196px">Үйлену тойына шақыру</div>
+          <div class="cn" id="cS" style="left:60px;top:240px;font-size:44px">Самат</div>
+          <div class="cn" id="cAmp" style="left:196px;top:245px;font-size:32px;color:#d9c29a">&amp;</div>
+          <div class="cn" id="cL" style="left:238px;top:240px;font-size:44px">Алина</div>
+          <div id="eShadow"></div>
+          <div class="el" id="eBack" style="z-index:1"><img src="assets/env_back.png" alt=""></div>
+          <div class="el" id="eFlap" style="z-index:5">
+            <img id="eFlapF" src="assets/env_flap.png" alt="">
+            <img id="eFlapB" src="assets/env_flapback.png" alt="" style="visibility:hidden">
+            <div id="seal"><img id="sealImg" src="assets/seal.png" alt=""></div>
+          </div>
+          <div id="ccardW" style="z-index:3"><div id="ccard"><img src="assets/hero.jpg" alt=""></div></div>
+          <div class="el" id="eFront" style="z-index:4"><img src="assets/env_front.png" alt=""></div>
+          <div id="tap" style="z-index:6"><i></i><i></i></div>
+          <div class="ccap" id="chint" style="top:628px;font-size:12px;letter-spacing:.16em;color:#eadcc6">Ашу үшін конвертті басыңыз</div>
+        </div>
+        <div class="scrollbar" id="sbar"></div>
+        <div class="urlbar" id="urlbar">
+          <div class="ic" style="left:40px">‹</div>
+          <div class="pill"></div>
+          <svg width="14" height="14" viewBox="0 0 14 14" style="left:112px;top:15px"><rect x="2" y="1.5" width="10" height="11" rx="2" fill="none" stroke="#8a8b8f" stroke-width="1.3"/></svg>
+          <div style="left:134px;top:13px;width:150px;height:6px;border-radius:3px;background:#dcdde0;top:19px"></div>
+          <svg width="14" height="14" viewBox="0 0 14 14" style="left:318px;top:15px"><path d="M3 3L11 11M11 3L3 11" stroke="#8a8b8f" stroke-width="1.3"/></svg>
+          <div class="ic" style="left:384px;font-size:18px">⋯</div>
+        </div>
+      </div><!-- /vp -->
+    </div>
+  </div>
+
+  <div id="intro"></div>
+</div>
+<script src="anim.js"></script>
+</body>
+</html>
