@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Айжұлдыз · бесік той — шақыру</title>
+<style>
+@font-face{font-family:"GV Kazakh";src:url(fonts/GreatVibesKZ.woff2) format("woff2")}
+@font-face{font-family:"Bad Script KZ";src:url(fonts/BadScriptKZ.woff2) format("woff2")}
+:root{--plum:#83407f;--ink:#5a4231;--gold:#b48a45}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#fff}
+.scene{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:hidden}
+.full{position:absolute;left:0;top:0;width:720px;height:1280px}
+.abs{position:absolute;display:block}
+.cam{position:absolute;left:0;top:0;width:720px;height:1280px}
+.ln{position:absolute;left:0;width:720px;text-align:center;line-height:1;white-space:nowrap}
+.ln>.w{display:inline-block;padding:.32em .45em;will-change:transform,opacity}
+.script{font-family:"GV Kazakh";font-weight:400;color:var(--plum)}
+.script .w{filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+.hand{font-family:"Bad Script KZ";color:var(--ink)}
+.hand .w{text-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
+.gold{background:linear-gradient(100deg,#7a500f 0%,#b0802a 18%,#e9c87c 34%,#c0923f 50%,#87591a 66%,#dcb466 82%,#93651d 100%);
+  background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- scene 1: the album ---------- */
+#cam0{transform-origin:0 0}
+.plane{position:absolute;left:0;top:0;width:760px;height:961px;transform-origin:0 0}
+.plane>img{position:absolute;left:0;top:0;width:760px;height:961px}
+#strap{position:absolute}
+#coverText{position:absolute;left:0;top:0;width:760px;height:961px}
+#coverText .ln{width:760px}
+#coverText .w{filter:drop-shadow(0 -1px 0 rgba(120,60,80,.35)) drop-shadow(0 1.5px 0 rgba(255,240,245,.75))}
+#pageText .ln{width:760px}
+#pageFrame{position:absolute;left:44px;top:44px;width:672px;height:873px;border:3px solid #cda65e;border-radius:4px}
+#pageFrame2{position:absolute;left:58px;top:58px;width:644px;height:845px;border:1.2px solid #d6b574;border-radius:3px}
+#pageShade{position:absolute;left:0;top:0;width:760px;height:961px;background:linear-gradient(90deg,rgba(90,40,60,.45),rgba(90,40,60,.1) 45%,rgba(90,40,60,0) 80%);opacity:0}
+#pen{position:absolute;left:0;top:0;width:420px;height:420px;overflow:visible;pointer-events:none;transform-origin:20px 400px}
+
+/* ---------- the cards ---------- */
+#cam1,#cam2,#cam3,#cam4{transform-origin:360px 640px}
+.bl{font-size:40px}
+#bf1{transform-origin:84% 76%}
+#bf2{transform-origin:50% 55%}
+#stork{transform-origin:40% 70%}
+#pin{position:absolute;overflow:visible}
+#div{overflow:visible}
+
+#flash{background:#fff;opacity:0;pointer-events:none}
+#fx{position:absolute;left:0;top:0;width:720px;height:1280px;pointer-events:none}
+#white{background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+
+<!-- 1: the album on the table opens, butterflies fly out, a golden pen writes "Шақыру" -->
+<div id="s0" class="scene">
+  <div class="cam" id="cam0">
+    <img class="full" src="assets/book_bg.jpg" alt="">
+    <img id="strap" src="assets/strap.png" alt="">
+    <div class="plane" id="page">
+      <img src="assets/page.png" alt="">
+      <div id="pageFrame"></div><div id="pageFrame2"></div>
+      <div id="pageText"><div class="ln script" id="pl" style="top:300px;font-size:200px"><span class="w gold" id="wPage">Шақыру</span></div></div>
+      <div id="pageShade"></div>
+    </div>
+    <div class="plane" id="endp"><img src="assets/endpaper.png" alt=""></div>
+    <div class="plane" id="cover">
+      <img src="assets/cover.png" alt="">
+      <div id="coverText"><div class="ln script" id="cl" style="top:610px;font-size:150px;left:92px"><span class="w gold" id="wCover">Бесік той</span></div></div>
+    </div>
+  </div>
+  <svg id="pen" viewBox="0 0 420 420">
+    <defs>
+      <linearGradient id="pg" x1="0" y1="-1" x2="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop offset="0" stop-color="#6e4a0e"/><stop offset=".22" stop-color="#c9973a"/><stop offset=".42" stop-color="#fbe7a6"/>
+        <stop offset=".6" stop-color="#d9aa4c"/><stop offset=".85" stop-color="#8c6116"/><stop offset="1" stop-color="#5c3d0a"/>
+      </linearGradient>
+      <linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5a3c0c"/><stop offset=".45" stop-color="#e9c776"/><stop offset="1" stop-color="#6a470e"/>
+      </linearGradient>
+      <filter id="pblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+    <!-- the pen's tip is at (20, 400) -->
+    <g id="penShadow" transform="translate(44 428) rotate(-40)" filter="url(#pblur)" opacity=".28">
+      <path d="M0 0L32 -7L96 -11H318a11 11 0 0 1 0 22H96L32 7Z" fill="#3a2a10"/>
+    </g>
+    <g transform="translate(20 400) rotate(-40)">
+      <path d="M0 0L32 -7.5L32 7.5Z" fill="url(#pg2)"/>
+      <path d="M2 0L26 0" stroke="#4a3208" stroke-width=".9"/>
+      <rect x="31" y="-9" width="58" height="18" rx="2" fill="url(#pg)"/>
+      <path d="M44 -9V9M52 -9V9M60 -9V9M68 -9V9" stroke="#7a5512" stroke-width=".8" opacity=".6"/>
+      <rect x="88" y="-11" width="9" height="22" rx="1.5" fill="#5a3d0d"/>
+      <rect x="96" y="-11" width="236" height="22" rx="11" fill="url(#pg)"/>
+      <rect x="104" y="-6.8" width="218" height="2.6" rx="1.3" fill="#fff8de" opacity=".55"/>
+      <rect x="236" y="-15.5" width="86" height="4.6" rx="2.3" fill="url(#pg2)"/>
+      <circle cx="238" cy="-13.2" r="3.4" fill="#e8c46c"/>
+    </g>
+  </svg>
+</div>
+
+<!-- 2: the oval frame with the bow: "Құрметті ..." -->
+<div id="s1" class="scene">
+  <div class="cam" id="cam1">
+    <img class="full" src="assets/oval_bg.jpg" alt="">
+    <div class="ln script" style="top:470px;font-size:104px"><span class="w" id="wKur">Құрметті</span></div>
+    <div class="ln hand bl" style="top:620px"><span class="w">ағайын-туыс, бауырлар,</span></div>
+    <div class="ln hand bl" style="top:679px"><span class="w">нағашылар, жиен-бөлелер,</span></div>
+    <div class="ln hand bl" style="top:738px"><span class="w">құда-жекжат, құрдастар,</span></div>
+    <div class="ln hand bl" style="top:797px"><span class="w">әріптестер мен көршілер!</span></div>
+  </div>
+</div>
+
+<!-- 3: the arch with butterflies and the sleeping baby: the invitation -->
+<div id="s2" class="scene">
+  <div class="cam" id="cam2">
+    <img class="full" src="assets/arch_bg.jpg" alt="">
+    <img id="bf1" class="abs" src="assets/arch_bf1.png" alt="">
+    <img id="bf2" class="abs" src="assets/arch_bf2.png" alt="">
+    <div class="ln hand bl" style="top:344px"><span class="w" id="i1">Сіздерді</span></div>
+    <div class="ln hand bl" style="top:401px"><span class="w" id="i2">сүйікті қызымыз</span></div>
+    <div class="ln script" style="top:452px;font-size:98px"><span class="w" id="wName">Айжұлдыздың</span></div>
+    <div class="ln hand bl ib" style="top:616px"><span class="w">бесік тойына арналған</span></div>
+    <div class="ln hand bl ib" style="top:673px"><span class="w">ақ дастарханымыздың</span></div>
+    <div class="ln hand bl ib" style="top:730px"><span class="w">қадірлі қонағы</span></div>
+    <div class="ln hand bl ib" style="top:787px"><span class="w">болуға шақырамыз!</span></div>
+  </div>
+</div>
+
+<!-- 4: the bow, the cloud and the castle: the day and the place -->
+<div id="s3" class="scene">
+  <div class="cam" id="cam3">
+    <img class="full" src="assets/castle_bg.jpg" alt="">
+    <div id="pC" style="position:absolute;left:44px;top:0;width:720px;height:1280px">
+      <div class="ln script" style="top:398px;font-size:90px"><span class="w" id="wDay">Той салтанаты:</span></div>
+      <div class="ln hand" style="top:530px;font-size:42px"><span class="w" id="c1">10 қазан 2026 жыл</span></div>
+      <div class="ln hand" style="top:590px;font-size:42px"><span class="w" id="c2">Сағат 18:00</span></div>
+      <svg id="pin" width="38" height="48" viewBox="0 0 34 44" style="left:341px;top:670px">
+        <defs><linearGradient id="pinG" x1="0" x2="1"><stop offset="0" stop-color="#9c6e22"/><stop offset=".5" stop-color="#e6c271"/><stop offset="1" stop-color="#a87a2a"/></linearGradient></defs>
+        <ellipse cx="17" cy="40" rx="11" ry="3" fill="none" stroke="#c29a55" stroke-width="1.4"/>
+        <path d="M17 39C9 28 4.5 21 4.5 14.5a12.5 12.5 0 0 1 25 0C29.5 21 25 28 17 39Z" fill="url(#pinG)"/>
+        <circle cx="17" cy="14.5" r="4.6" fill="#fffdf9"/>
+      </svg>
+      <div class="ln hand" style="top:730px;font-size:40px"><span class="w" id="l1">Астана қаласы,</span></div>
+      <div class="ln script" style="top:770px;font-size:74px"><span class="w" id="wHall">“Astana hall”</span></div>
+      <div class="ln hand" style="top:872px;font-size:40px"><span class="w" id="l3">мейрамханасы</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5: the stork with the baby: the hosts -->
+<div id="s4" class="scene">
+  <div class="cam" id="cam4">
+    <img class="full" src="assets/stork_bg.jpg" alt="">
+    <img id="stork" class="abs" src="assets/stork.png" alt="">
+    <div class="ln script" style="top:578px;font-size:90px"><span class="w" id="wHost">Той иелері:</span></div>
+    <div class="ln hand" style="top:702px;font-size:46px"><span class="w" id="hNames">Бекжан – Ләззат</span></div>
+    <svg id="div" class="abs" width="300" height="30" viewBox="0 0 300 30" style="left:210px;top:772px">
+      <g fill="none" stroke="#c9a05d" stroke-width="1.4" stroke-linecap="round">
+        <path id="divL" d="M138 15C120 15 112 6 102 9C94 12 98 21 106 18M102 15H8"/>
+        <path id="divR" d="M162 15C180 15 188 6 198 9C206 12 202 21 194 18M198 15H292"/>
+      </g>
+      <path id="divS" d="M150 6l3.4 9-3.4 9-3.4-9z" fill="#c9a05d"/>
+    </svg>
+    <div class="ln script" style="top:800px;font-size:82px"><span class="w" id="q1">Қуанышымызға</span></div>
+    <div class="ln script" style="top:892px;font-size:82px"><span class="w" id="q2">ортақ болыңыздар!</span></div>
+  </div>
+</div>
+
+<div id="flash" class="full"></div>
+<canvas id="fx"></canvas>
+<div id="white" class="full"></div>
+<script src="assets/geom.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>
