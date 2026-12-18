@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Айлин · 1 жас, тұсаукесер — шақыру</title>
+<style>
+@font-face{font-family:"Forum";src:url(fonts/Forum-Regular.ttf) format("truetype")}
+@font-face{font-family:"GV Kazakh";src:url(fonts/GreatVibesKZ.woff2) format("woff2")}
+:root{--rose:#a3305a;--brown:#94643f;--gold:#b48a45}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#fff}
+.scene{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:hidden}
+.full{position:absolute;left:0;top:0;width:720px;height:1280px}
+.abs{position:absolute;display:block}
+.cam{position:absolute;left:0;top:0;width:720px;height:1280px}
+.ln{position:absolute;left:0;width:720px;text-align:center;line-height:1;white-space:nowrap}
+.ln>.w{display:inline-block;padding:.32em .45em;will-change:transform,opacity}
+.script{font-family:"GV Kazakh";font-weight:400;color:var(--rose)}
+.script .w{filter:drop-shadow(0 1px 0 rgba(255,255,255,.75))}
+.caps{font-family:"Forum";text-transform:uppercase;color:var(--brown);letter-spacing:.05em}
+.gold{background:linear-gradient(100deg,#7a500f 0%,#b0802a 18%,#e7c477 34%,#bf9142 50%,#86591a 66%,#d8b062 82%,#93651d 100%);
+  background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- scene 1: the book ---------- */
+#cam0{transform-origin:0 0}
+#bookR{position:absolute;left:0;top:0;width:599px;height:717px;transform-origin:0 0}
+#bookR>img{position:absolute;left:0;top:0;width:599px;height:717px}
+#cover,#endp{transform-origin:0 50%;backface-visibility:visible}
+#pageShade{position:absolute;left:0;top:0;width:599px;height:717px;background:linear-gradient(90deg,rgba(90,40,60,.5),rgba(90,40,60,.1) 45%,rgba(90,40,60,0) 80%);opacity:0}
+#pageText .ln{width:599px}
+#pen{position:absolute;left:0;top:0;width:420px;height:420px;overflow:visible;pointer-events:none;transform-origin:20px 400px}
+.bl{font-size:33px}.gl{font-size:28px}
+
+/* ---------- arch with the bow (scenes 2-3 and 5-6) ---------- */
+#cam1,#cam3{transform-origin:368px 640px}
+.balA{left:0;top:126.67px;width:212px;height:325.33px;transform-origin:28% 84%}
+.pram{left:390.67px;top:965.33px;width:288.67px;height:314.67px;transform-origin:52% 96%}
+
+/* ---------- scene 4: pink clouds ---------- */
+#cam2{transform-origin:420px 600px}
+#bf1{left:582px;top:212px;width:106.67px;height:115.33px;transform-origin:50% 50%}
+#glow{position:absolute;left:150px;top:150px;width:540px;height:560px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.62),rgba(255,255,255,.38) 55%,rgba(255,255,255,0));opacity:0}
+
+/* ---------- scenes 5-6: the day, the place, the hosts ---------- */
+#card{position:absolute;left:86px;top:262px;width:564px;height:700px}
+#card .ln{width:564px}
+#calHead{position:absolute;left:36px;width:492px;height:38px}
+#calHead rect{fill:none;stroke:#c9a05d;stroke-width:1.6}
+.dow,.day{position:absolute;width:56px;margin-left:-28px;text-align:center;font-family:"Forum";line-height:1}
+.dow{font-size:20px;letter-spacing:.06em;color:#8a5a45}
+.day{font-size:28px;color:#5a3a3a}
+#c14{position:absolute;overflow:visible}
+#pin{position:absolute;overflow:visible}
+
+#flash{background:#fff;opacity:0;pointer-events:none}
+#fx{position:absolute;left:0;top:0;width:720px;height:1280px;pointer-events:none}
+#white{background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+
+<!-- 1: the book opens and a golden pen writes "Шақыру" on the first page -->
+<div id="s0" class="scene">
+  <div class="cam" id="cam0">
+    <img class="full" src="assets/book_bg.jpg" alt="">
+    <div id="bookR">
+      <img src="assets/page.png" alt="">
+      <div id="pageText"><div class="ln script" id="pl" style="top:226px;font-size:132px"><span class="w gold" id="wPage">Шақыру</span></div></div>
+      <div id="pageShade"></div>
+      <img id="endp" src="assets/endpaper.png" alt="">
+      <img id="cover" src="assets/cover.png" alt="">
+    </div>
+  </div>
+  <svg id="pen" viewBox="0 0 420 420">
+    <defs>
+      <linearGradient id="pg" x1="0" y1="-1" x2="0" y2="1" gradientUnits="objectBoundingBox">
+        <stop offset="0" stop-color="#6e4a0e"/><stop offset=".22" stop-color="#c9973a"/><stop offset=".42" stop-color="#fbe7a6"/>
+        <stop offset=".6" stop-color="#d9aa4c"/><stop offset=".85" stop-color="#8c6116"/><stop offset="1" stop-color="#5c3d0a"/>
+      </linearGradient>
+      <linearGradient id="pg2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5a3c0c"/><stop offset=".45" stop-color="#e9c776"/><stop offset="1" stop-color="#6a470e"/>
+      </linearGradient>
+      <filter id="pblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    </defs>
+    <!-- the pen's tip is at (20, 400) -->
+    <g id="penShadow" transform="translate(44 428) rotate(-40)" filter="url(#pblur)" opacity=".28">
+      <path d="M0 0L32 -7L96 -11H318a11 11 0 0 1 0 22H96L32 7Z" fill="#3a2a10"/>
+    </g>
+    <g transform="translate(20 400) rotate(-40)">
+      <path d="M0 0L32 -7.5L32 7.5Z" fill="url(#pg2)"/>
+      <path d="M2 0L26 0" stroke="#4a3208" stroke-width=".9"/>
+      <rect x="31" y="-9" width="58" height="18" rx="2" fill="url(#pg)"/>
+      <path d="M44 -9V9M52 -9V9M60 -9V9M68 -9V9" stroke="#7a5512" stroke-width=".8" opacity=".6"/>
+      <rect x="88" y="-11" width="9" height="22" rx="1.5" fill="#5a3d0d"/>
+      <rect x="96" y="-11" width="236" height="22" rx="11" fill="url(#pg)"/>
+      <rect x="104" y="-6.8" width="218" height="2.6" rx="1.3" fill="#fff8de" opacity=".55"/>
+      <rect x="236" y="-15.5" width="86" height="4.6" rx="2.3" fill="url(#pg2)"/>
+      <circle cx="238" cy="-13.2" r="3.4" fill="#e8c46c"/>
+    </g>
+  </svg>
+</div>
+
+<!-- 2-3: the arch with the bow: the name, then "Құрметті ..." -->
+<div id="s1" class="scene">
+  <div class="cam" id="cam1">
+    <img class="full" src="assets/arch_bg.jpg" alt="">
+    <img class="abs balA" src="assets/balloons.png" alt="">
+    <img class="abs pram" src="assets/pram.png" alt="">
+    <div id="pA">
+      <div class="ln script" style="top:470px;font-size:140px;left:8px"><span class="w" id="wName">Айлин</span></div>
+      <div class="ln caps" style="top:658px;font-size:54px;left:8px"><span class="w gold" id="a1">1 жас</span></div>
+      <div class="ln caps" style="top:726px;font-size:54px;left:8px"><span class="w gold" id="a2">тұсаукесер</span></div>
+    </div>
+    <div id="pB">
+      <div class="ln script" style="top:368px;font-size:96px;left:8px"><span class="w" id="wKur">Құрметті</span></div>
+      <div class="ln caps bl" style="top:505px;left:8px"><span class="w">ағайын-туыс,</span></div>
+      <div class="ln caps bl" style="top:555px;left:8px"><span class="w">бауырлар,</span></div>
+      <div class="ln caps bl" style="top:605px;left:8px"><span class="w">нағашылар,</span></div>
+      <div class="ln caps bl" style="top:655px;left:8px"><span class="w">жиен-бөлелер,</span></div>
+      <div class="ln caps bl" style="top:705px;left:8px"><span class="w">құда-жекжат,</span></div>
+      <div class="ln caps bl" style="top:755px;left:8px"><span class="w">құрдастар,</span></div>
+      <div class="ln caps bl" style="top:805px;left:8px"><span class="w">әріптестер</span></div>
+      <div class="ln caps bl" style="top:855px;left:8px"><span class="w">мен көршілер!</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4: pink clouds with balloons and shoes: the invitation -->
+<div id="s2" class="scene">
+  <div class="cam" id="cam2">
+    <img class="full" src="assets/clouds_bg.jpg" alt="">
+    <div id="glow"></div>
+    <img id="bf1" class="abs" src="assets/butterfly1.png" alt="">
+    <div class="ln caps" style="top:190px;font-size:30px;left:55px"><span class="w" id="g0">Сіз(дер)ді қызымыз</span></div>
+    <div class="ln script" style="top:232px;font-size:100px;left:55px"><span class="w" id="wAil">Айлиннің</span></div>
+    <div class="ln caps gl" style="top:392px;left:55px"><span class="w">1 жас, тұсаукесер</span></div>
+    <div class="ln caps gl" style="top:438px;left:55px"><span class="w">тойына арналған</span></div>
+    <div class="ln caps gl" style="top:484px;left:55px"><span class="w">салтанатты ақ</span></div>
+    <div class="ln caps gl" style="top:530px;left:55px"><span class="w">дастарханымыздың</span></div>
+    <div class="ln caps gl" style="top:576px;left:55px"><span class="w">қадірлі қонағы</span></div>
+    <div class="ln caps gl" style="top:622px;left:55px"><span class="w">болуға шақырамыз!</span></div>
+  </div>
+</div>
+
+<!-- 5-6: the arch again: the day and the place, then the hosts -->
+<div id="s3" class="scene">
+  <div class="cam" id="cam3">
+    <img class="full" src="assets/arch_bg.jpg" alt="">
+    <img class="abs balA" src="assets/balloons.png" alt="">
+    <img class="abs pram" src="assets/pram.png" alt="">
+    <div id="card">
+      <div id="pC">
+        <div class="ln script" style="top:36px;font-size:84px"><span class="w" id="wDay">Той күні:</span></div>
+        <div class="ln caps" style="top:146px;font-size:31px"><span class="w gold" id="c1">14 қараша 2026 жыл</span></div>
+        <div class="ln caps" style="top:186px;font-size:31px"><span class="w gold" id="c2">сағат 18:00</span></div>
+        <svg id="pin" width="34" height="44" viewBox="0 0 34 44" style="left:265px;top:518px">
+          <defs><linearGradient id="pinG" x1="0" x2="1"><stop offset="0" stop-color="#9c6e22"/><stop offset=".5" stop-color="#e6c271"/><stop offset="1" stop-color="#a87a2a"/></linearGradient></defs>
+          <ellipse cx="17" cy="40" rx="11" ry="3" fill="none" stroke="#c29a55" stroke-width="1.4"/>
+          <path d="M17 39C9 28 4.5 21 4.5 14.5a12.5 12.5 0 0 1 25 0C29.5 21 25 28 17 39Z" fill="url(#pinG)"/>
+          <circle cx="17" cy="14.5" r="4.6" fill="#fffdf9"/>
+        </svg>
+        <div class="ln caps" style="top:562px;font-size:27px"><span class="w" id="l1">Бесағаш ауылы,</span></div>
+        <div class="ln caps" style="top:597px;font-size:27px"><span class="w" id="l2">“Sultan Sarai”</span></div>
+        <div class="ln caps" style="top:632px;font-size:27px"><span class="w" id="l3">мейрамханасы</span></div>
+      </div>
+      <div id="pD">
+        <div class="ln script" style="top:92px;font-size:92px"><span class="w" id="wHost">Той иелері:</span></div>
+        <div class="ln caps" style="top:232px;font-size:36px"><span class="w" id="hNames">Есенғали – Жұлдыз</span></div>
+        <svg id="div" class="abs" width="240" height="16" viewBox="0 0 240 16" style="left:162px;top:316px">
+          <path id="divL" d="M4 8H104M136 8H236" stroke="#c9a05d" stroke-width="1.3" fill="none"/>
+          <path id="divS" d="M120 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c9a05d"/>
+        </svg>
+        <div class="ln script" style="top:350px;font-size:78px"><span class="w" id="q1">Қуанышымызға</span></div>
+        <div class="ln script" style="top:438px;font-size:78px"><span class="w" id="q2">ортақ</span></div>
+        <div class="ln script" style="top:526px;font-size:78px"><span class="w" id="q3">болыңыздар!</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="flash" class="full"></div>
+<canvas id="fx"></canvas>
+<div id="white" class="full"></div>
+<script src="assets/geom.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>
