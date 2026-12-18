@@ -1,5 +1,5 @@
 #!/bin/bash
-# Put an invitation video into the phone mock-up.   ./make.sh input.mp4 output.mp4 [pink|blue|sage]
+# Put an invitation video into the phone mock-up.   ./make.sh input.mp4 output.mp4 [pink|blue|sage|gold]
 # Uses bg-<theme>.png (1080x1920) and draws the theme's layers with layers.js.
 set -e
 cd "$(dirname "$0")"
@@ -7,7 +7,7 @@ IN=$1; OUT=$2; TH=${3:-pink}
 FC=$(mktemp); trap 'rm -f "$FC"' EXIT
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")
 MSS=$(python3 -c "d=round($D); print(f'{d//60}:{d%60:02d}')")
-case $TH in blue) TRK=0xD5E0EC; FILL=0x4D72A0; TXT=0x6d7c8e;; sage) TRK=0xDDE2D2; FILL=0x6C7B4A; TXT=0x7b8070;; *) TRK=0xEBD3DC; FILL=0xB4486C; TXT=0x8a7a80;; esac
+case $TH in gold) TRK=0xEDE2CC; FILL=0xA8823F; TXT=0x8a7d68;; blue) TRK=0xD5E0EC; FILL=0x4D72A0; TXT=0x6d7c8e;; sage) TRK=0xDDE2D2; FILL=0x6C7B4A; TXT=0x7b8070;; *) TRK=0xEBD3DC; FILL=0xB4486C; TXT=0x8a7a80;; esac
 node layers.js "$TH" "$MSS"
 cat > "$FC" <<FCEOF
 color=c=black@0:s=746x1384:r=30:d=$D,format=rgba[base];
