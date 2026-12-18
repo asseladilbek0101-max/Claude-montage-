@@ -1,0 +1,196 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@500;600;700&display=block" rel="stylesheet">
+<script src="timeline.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px}
+body{font-variant-numeric:lining-nums;font-family:Inter,sans-serif;color:#3d3426;position:relative;overflow:hidden;
+ background:radial-gradient(900px 760px at 50% 40%,#fffaf0,rgba(255,250,240,0) 70%),radial-gradient(640px 560px at 8% 8%,rgba(214,222,196,.5),transparent 70%),radial-gradient(760px 640px at 96% 96%,rgba(232,214,180,.55),transparent 70%),linear-gradient(#f8f2e6,#f1e7d4)}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.frame{position:absolute;inset:44px;border:3px solid #c3a05e;border-radius:36px}
+.frame2{position:absolute;inset:56px;border:1.5px solid rgba(195,160,94,.5);border-radius:28px}
+.in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:var(--pad,168px) 96px 0}
+.logo{font:600 84px/0.9 "Cormorant Garamond",serif;color:#4b3f2a}
+.sub{font:500 23px Inter;letter-spacing:.42em;color:#a8823f;margin:8px 0 0 .42em}
+.sprig{width:190px;height:32px;margin-top:10px}
+.ribbon{margin-top:28px;background:#5f6f3f;color:#fbf6ea;font:600 25px/1 Inter;letter-spacing:.3em;padding:14px 30px 14px calc(30px + .3em);border-radius:99px;box-shadow:0 10px 24px rgba(95,111,63,.22)}
+h1{font:italic 600 90px/1 "Cormorant Garamond",serif;color:#5f6f3f;margin-top:22px;padding:0 10px}
+.big{display:flex;align-items:center;gap:26px;margin-top:2px}
+.pct{font:700 196px/1 "Cormorant Garamond",serif;padding:0 8px;color:transparent;-webkit-background-clip:text;background-clip:text;
+ background-image:linear-gradient(100deg,rgba(255,250,228,0) 42%,rgba(255,250,228,.95) 50%,rgba(255,250,228,0) 58%),linear-gradient(180deg,#c39a48 0%,#a27a33 55%,#86622a 100%);
+ background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:0% 0,0 0;filter:drop-shadow(0 6px 10px rgba(143,108,44,.18))}
+.side{display:flex;flex-direction:column;gap:8px}
+.side b{font:italic 600 60px/0.95 "Cormorant Garamond",serif;color:#5f6f3f}
+.side span{font:500 25px/1.25 Inter;color:#574d3d}
+.cards{display:flex;flex-direction:column;gap:24px;width:100%;margin-top:18px}
+.card{position:relative;display:grid;grid-template-columns:92px 1fr auto;gap:24px;align-items:center;background:rgba(255,252,245,.95);border:2px solid #dcc79c;border-radius:28px;padding:20px 30px}
+.card.top{border:4px solid #5f6f3f;box-shadow:0 18px 40px rgba(95,111,63,.18);padding:18px 28px}
+.badge{position:absolute;top:-19px;left:144px;background:#5f6f3f;color:#fff;font:600 22px/1 Inter;padding:9px 18px;border-radius:99px}
+.ic{width:92px;height:92px;border-radius:50%;background:#f3ead8;border:2px solid #c3a05e;display:grid;place-items:center}
+.ic svg{width:52px;height:52px;fill:none;stroke:#5f6f3f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.name{font:600 50px/1 "Cormorant Garamond",serif;color:#3d3426;white-space:nowrap}
+.desc{font:500 24px/1.3 Inter;color:#574d3d;margin-top:6px;white-space:nowrap}
+.pr{display:flex;flex-direction:column;align-items:flex-end}
+.old{position:relative;font:600 38px/1 "Cormorant Garamond",serif;color:#9b8f7a;transform-origin:right center;white-space:nowrap}
+.old i{position:absolute;left:-7px;right:-7px;top:50%;height:3.5px;margin-top:-1px;background:#b5523b;border-radius:2px;transform-origin:left center}
+.new{font:700 74px/1 "Cormorant Garamond",serif;color:#8f6c2c;margin-top:4px;transform-origin:right center;white-space:nowrap}
+.new small,.old small{font-size:.7em}
+.slots{display:flex;align-items:center;gap:22px;margin-top:34px}
+.label{font:italic 600 56px/1 "Cormorant Garamond",serif;color:#5f6f3f;margin-right:6px;white-space:nowrap}
+.env{width:66px;height:52px}
+.cta{margin-top:34px;position:relative;overflow:hidden;background:#5f6f3f;color:#fbf6ea;font:600 34px/1 Inter;padding:24px 48px;border-radius:99px;box-shadow:0 14px 30px rgba(95,111,63,.28);white-space:nowrap}
+.cta i{position:absolute;top:0;bottom:0;width:140px;left:-200px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent)}
+.handle{font:600 30px Inter;color:#8f6c2c;margin-top:14px;letter-spacing:.04em}
+.price-font{font-feature-settings:"lnum" 1}
+.num{font-style:normal;font-weight:600;font-feature-settings:"lnum" 1;font-size:.92em}
+#veil{position:absolute;inset:0;background:#fbf6ec}
+</style></head><body>
+<canvas id="dust" width="1080" height="1920"></canvas>
+<div class="frame" id="frame"></div><div class="frame2" id="frame2"></div>
+<div class="in" id="in"></div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div id="veil"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const LEFT = Math.max(0, Math.min(5, +(q.get('left') ?? 5)));
+if (q.get('pad')) document.documentElement.style.setProperty('--pad', q.get('pad') + 'px');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const sprig = `<svg class="sprig" viewBox="0 0 200 34"><g fill="#5f6f3f"><path d="M100 17 C70 15 40 18 8 17" stroke="#5f6f3f" stroke-width="2" fill="none"/><path d="M100 17 C130 15 160 18 192 17" stroke="#5f6f3f" stroke-width="2" fill="none"/>
+<ellipse cx="70" cy="10" rx="5" ry="10" transform="rotate(60 70 10)"/><ellipse cx="46" cy="10" rx="5" ry="10" transform="rotate(60 46 10)"/><ellipse cx="58" cy="24" rx="5" ry="10" transform="rotate(-60 58 24)"/>
+<ellipse cx="130" cy="10" rx="5" ry="10" transform="rotate(-60 130 10)"/><ellipse cx="154" cy="10" rx="5" ry="10" transform="rotate(-60 154 10)"/><ellipse cx="142" cy="24" rx="5" ry="10" transform="rotate(60 142 24)"/></g><circle cx="100" cy="17" r="5" fill="#c3a05e"/></svg>`;
+const ic = {
+ photo: '<svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="6"/><circle cx="23" cy="26" r="5"/><path d="M10 48 L26 34 L36 43 L44 36 L54 46"/></svg>',
+ video: '<svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="40" rx="8"/><path d="M27 23 L42 32 L27 41 Z" fill="#c3a05e"/></svg>',
+ site: '<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="44" rx="6"/><path d="M6 21 H58"/><circle cx="13" cy="15.5" r="1.5" fill="#5f6f3f"/><circle cx="19" cy="15.5" r="1.5" fill="#5f6f3f"/><path d="M32 46 C20 38 22 29 28 29 C30 29 31.5 30.5 32 32 C32.5 30.5 34 29 36 29 C42 29 44 38 32 46 Z" fill="#c3a05e" stroke-width="3"/></svg>'
+};
+const heart = 'M33 36 C26.5 31.5 27 26 30.3 26 C31.8 26 32.7 27 33 28.2 C33.3 27 34.2 26 35.7 26 C39 26 39.5 31.5 33 36 Z';
+const env = free => free
+ ? `<svg class="env" viewBox="0 0 66 52"><rect x="3" y="3" width="60" height="46" rx="7" fill="#fffaf0" stroke="#c3a05e" stroke-width="3"/><path d="M6 8 L33 29 L60 8" fill="none" stroke="#c3a05e" stroke-width="3" stroke-linejoin="round"/><path d="${heart}" fill="#b5523b"/></svg>`
+ : `<svg class="env" viewBox="0 0 66 52"><rect x="3" y="3" width="60" height="46" rx="7" fill="#e7dfcd" stroke="#c9bda5" stroke-width="3"/><path d="M6 8 L33 29 L60 8" fill="none" stroke="#c9bda5" stroke-width="3" stroke-linejoin="round"/><circle cx="51" cy="40" r="12" fill="#5f6f3f"/><path d="M45.5 40 L49.5 44 L57 36.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const P = [
+ ['photo', 'Фото шақырту', 'WhatsApp-қа ыңғайлы сурет', '1 000', '700'],
+ ['video', 'Видео шақырту', 'Анимациясы мен музыкасы бар', '2 000', '1 400', 'Ең көп таңдалады'],
+ ['site', 'Сайт шақырту', 'Жеке сілтемесі бар сайт', '3 500', '2 500']
+];
+$('#in').innerHTML =
+ `<div id="g-logo" style="display:flex;flex-direction:column;align-items:center"><div class="logo">Nazik</div><div class="sub">SHAQYRU</div>${sprig}</div>` +
+ `<div class="ribbon" id="ribbon">АРНАЙЫ ҰСЫНЫС</div>` +
+ `<h1 id="h1">Алғашқы <span class="num">5</span> адамға</h1>` +
+ `<div class="big"><div class="pct price-font" id="pct">−30%</div><div class="side" id="side"><b>жеңілдік</b><span>барлық<br>шақыртуларға</span></div></div>` +
+ `<div class="cards">` + P.map(([i, n, d, o, p, b]) =>
+   `<div class="card${b ? ' top' : ''}">${b ? `<div class="badge">${b}</div>` : ''}<div class="ic">${ic[i]}</div><div><div class="name">${n}</div><div class="desc">${d}</div></div>` +
+   `<div class="pr price-font"><div class="old">${o} <small>₸</small><i></i></div><div class="new">${p} <small>₸</small></div></div></div>`).join('') + `</div>` +
+ `<div class="slots"><div class="label" id="label">${LEFT === 5 ? 'Тек <span class="num">5</span> орын' : LEFT === 0 ? 'Орын қалмады' : `Қалды <span class="num">${LEFT}</span> орын`}</div>` +
+   [0, 1, 2, 3, 4].map(j => env(j >= 5 - LEFT)).join('') + `</div>` +
+ `<div class="cta" id="cta">Тапсырыс: Direct · WhatsApp<i></i></div><div class="handle" id="handle">@nazik.shakyru</div>`;
+
+// ---------- timing helpers ----------
+const tb = k => TL.S + TL.B * k, T = TL.T;
+const E = { logo: tb(TL.ev.logo), ribbon: tb(TL.ev.ribbon), h1: tb(TL.ev.h1), big: tb(TL.ev.big), cards: TL.ev.card.map(tb),
+  label: tb(TL.ev.label), slots: [0, 1, 2, 3, 4].map(j => tb(TL.ev.slot + .5 * j)), cta: tb(TL.ev.cta),
+  shine: TL.ev.shine.map(tb), sheen: TL.ev.sheen.map(tb) };
+window.EVENTS = E;
+const cl = x => Math.max(0, Math.min(1, x));
+const pr = (t, t0, d) => cl((t - t0) / d);
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = (x, s = 1.7) => x <= 0 ? 0 : x >= 1 ? 1 : 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+const rgb = c => `rgb(${c.join(',')})`;
+function fadeRise(el, t, t0, d = .7, dy = 26) {
+  const k = eo(pr(t, t0, d));
+  el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`;
+}
+function popIn(el, t, t0, d = .6, from = .5, extra = '') {
+  const x = pr(t, t0, d), k = back(x);
+  el.style.opacity = cl(x * 3); el.style.transform = `${extra} scale(${from + (1 - from) * k})`;
+}
+// ---------- particles ----------
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(7);
+const DUST = Array.from({ length: 80 }, () => ({ x: R() * 1080, y: R() * 1920, v: 8 + R() * 18, s: 1.2 + R() * 2.6, w: .6 + R() * 1.6, ph: R() * 6.28, sw: 6 + R() * 14, c: R() < .65 ? [201, 162, 79] : [243, 223, 166] }));
+let RECT = {}, BURSTS = [];
+function centre(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }
+function star(ctx, x, y, r, a, rot = 0) {
+  if (a <= 0 || r <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = a;
+  ctx.shadowColor = 'rgba(214,170,80,.9)'; ctx.shadowBlur = r * 1.2; ctx.fillStyle = '#fffaf0';
+  ctx.beginPath(); ctx.moveTo(0, -r);
+  for (let k = 1; k <= 4; k++) { const an = k * Math.PI / 2; ctx.quadraticCurveTo(0, 0, Math.sin(an) * r, -Math.cos(an) * r); }
+  ctx.fill(); ctx.restore();
+}
+window.init = () => {
+  RECT.pct = centre($('#pct')); RECT.news = $$('.new').map(centre); RECT.envs = $$('.env').map(centre); RECT.cta = centre($('#cta'));
+  const r2 = rng(11), mk = (t0, [x, y, w, h], n, spread, size) => BURSTS.push(...Array.from({ length: n }, (_, i) => {
+    const an = (i / n) * 6.283 + r2() * .5;
+    return { t0: t0 + r2() * .08, x: x + (r2() - .5) * w * .4, y: y + (r2() - .5) * h * .3, dx: Math.cos(an) * spread * (.6 + r2() * .6), dy: Math.sin(an) * spread * (.45 + r2() * .5), s: size * (.6 + r2() * .7), d: .8 + r2() * .5, rot: r2() };
+  }));
+  mk(E.big + .08, RECT.pct, 16, 240, 13);
+  RECT.news.forEach((c, i) => mk(E.cards[i] + 1.5 * TL.B + .05, c, 9, 110, 9));
+  RECT.envs.forEach((c, j) => mk(E.slots[j] + .05, c, 5, 60, 7));
+  mk(E.cta + .3, RECT.cta, 10, 220, 8);
+};
+function drawFx(t, still) {
+  const d = $('#dust').getContext('2d'); d.clearRect(0, 0, 1080, 1920);
+  const ga = still ? 1 : cl(t / 1.2);
+  for (const p of DUST) {
+    const y = ((p.y - p.v * t) % 1920 + 1920) % 1920, x = p.x + Math.sin(t * .5 + p.ph) * p.sw;
+    const a = ga * (.25 + .45 * (.5 + .5 * Math.sin(t * p.w * 2 + p.ph)));
+    const g = d.createRadialGradient(x, y, 0, x, y, p.s * 2.2);
+    g.addColorStop(0, `rgba(${p.c},${a})`); g.addColorStop(1, `rgba(${p.c},0)`);
+    d.fillStyle = g; d.beginPath(); d.arc(x, y, p.s * 2.2, 0, 6.283); d.fill();
+  }
+  const f = $('#fx').getContext('2d'); f.clearRect(0, 0, 1080, 1920);
+  if (!still) for (const b of BURSTS) {
+    const u = (t - b.t0) / b.d; if (u < 0 || u > 1) continue;
+    const k = eo(u);
+    star(f, b.x + b.dx * k, b.y + b.dy * k, b.s * (1 - .7 * u) * Math.min(1, u * 6), Math.min(1, u * 8) * (1 - u) ** 1.3, b.rot + u * 1.5);
+  }
+  // little glints that twinkle around the big percentage once it is there
+  if (RECT.pct && t > E.big + .6) {
+    const [x, y, w, h] = RECT.pct;
+    [[-.46, -.32, 0], [.5, -.36, 1.3], [.44, .36, 2.4], [-.52, .3, 3.3]].forEach(([ox, oy, ph], i) => {
+      const s = still ? (i % 2 ? .55 : .95) : Math.max(0, Math.sin((t - E.big) * 2.1 + ph)) ** 3;
+      star(f, x + ox * w, y + oy * h, 14 * s, s * .95, .3);
+    });
+  }
+}
+// ---------- one frame ----------
+window.setT = (t, still = false) => {
+  $('#veil').style.opacity = still ? 0 : t < .6 ? 1 - eo(t / .6) : t > T - .4 ? eio(cl((t - (T - .4)) / .4)) : 0;
+  const fr = eo(pr(t, .1, .8)); $('#frame').style.opacity = fr; $('#frame2').style.opacity = fr;
+  fadeRise($('#g-logo'), t, E.logo, .9, 30);
+  popIn($('#ribbon'), t, E.ribbon, .55, .6);
+  { const a = -14 + 126 * eio(pr(t, E.h1, .85)), h = $('#h1');
+    h.style.webkitMaskImage = h.style.maskImage = `linear-gradient(90deg,#000 ${a}%,transparent ${a + 14}%)`; }
+  popIn($('#pct'), t, E.big, .7, 1.6);
+  { const s = $('#side'), k = eo(pr(t, E.big + .25, .6)); s.style.opacity = k; s.style.transform = `translateX(${(1 - k) * 40}px)`; }
+  { let pos = 0; for (const s of E.shine) { const x = pr(t, s, .95); if (x > 0 && x < 1) pos = 100 - 100 * eio(x); }
+    $('#pct').style.backgroundPosition = `${pos}% 0,0 0`; }
+  $$('.card').forEach((c, i) => {
+    const t0 = E.cards[i], k = eo(pr(t, t0, .6));
+    c.style.opacity = cl(pr(t, t0, .4)); c.style.transform = `translateX(${(1 - k) * 90}px)`;
+    const t1 = t0 + TL.B, o = c.querySelector('.old'), n = c.querySelector('.new'), st = o.querySelector('i');
+    st.style.transform = `rotate(-7deg) scaleX(${eio(pr(t, t1, .32))})`;
+    const m = eio(pr(t, t1 + .2, .45));
+    o.style.transform = `translateY(${(1 - m) * 40}px) scale(${1 + .5 * (1 - m)})`;
+    o.style.color = rgb(mix([61, 52, 38], [155, 143, 122], m));
+    popIn(n, t, t0 + 1.5 * TL.B, .6, .3);
+  });
+  fadeRise($('#label'), t, E.label, .6, 18);
+  $$('.env').forEach((e, j) => popIn(e, t, E.slots[j], .55, 0, `rotate(${(1 - back(pr(t, E.slots[j], .55))) * -18}deg)`));
+  { const c = $('#cta'), x = pr(t, E.cta, .7), k = eo(x);
+    const pulse = t > E.cta + .9 ? 1 + .022 * Math.sin((t - E.cta - .9) * 2 * Math.PI / 1.6) ** 2 : 1;
+    c.style.opacity = cl(x * 2); c.style.transform = `translateY(${(1 - k) * 30}px) scale(${pulse})`;
+    let L = -200; for (const s of E.sheen) { const y = pr(t, s, .8); if (y > 0 && y < 1) L = -200 + (c.offsetWidth + 260) * eio(y); }
+    c.querySelector('i').style.left = L + 'px'; }
+  fadeRise($('#handle'), t, E.cta + .25, .6, 16);
+  drawFx(t, still);
+};
+window.fontsReady = async () => {
+  const sample = 'АаӘәҒғҚқҢңӨөҰұҮүҺһІіNazik₸−%0123456789';
+  await Promise.all(['600 40px "Cormorant Garamond"', '700 40px "Cormorant Garamond"', 'italic 600 40px "Cormorant Garamond"', '500 20px Inter', '600 20px Inter'].map(f => document.fonts.load(f, sample)));
+  await document.fonts.ready;
+  return [...document.fonts].filter(f => f.status === 'loaded').length;
+};
+</script></body></html>
